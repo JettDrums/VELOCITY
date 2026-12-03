@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MA103 TEE Card | Dennis Pezan</title>
+  <meta name="description" content="Color-coded, two-sided TEE reference card for MA103 Data-Driven Modeling, sized for one sheet of letter paper so it can be copied by hand, plus forty drills.">
+  <link rel="canonical" href="https://dennis-pezan.com/ma103-tee-reference.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dennis-pezan.com/ma103-tee-reference.html">
+  <meta property="og:title" content="MA103 TEE Card | Dennis Pezan">
+  <meta property="og:description" content="Two-sided, color-coded TEE reference card for MA103, with drills.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230d0d0d'/><text x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23ffffff' text-anchor='middle'>DP</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0d0d0d; --ink: #1a1a1a; --mid: #4a4a4a; --dim: #767676; --faint: #9a9a9a;
+      --rule: #d8d8d8; --rule-lt: #ececea; --bg: #ffffff; --bg-off: #f7f7f5;
+      --serif: 'EB Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      /* one pen color per block: blue, green, orange, red, purple */
+      --b1: #1f5fbf; --b1-t: #e9f0fb;
+      --b2: #1e7f45; --b2-t: #e7f4ec;
+      --la: #c8661a; --la-t: #fcefe3;
+      --lp: #b3261e; --lp-t: #fbe9e8;
+      --nw: #6b3fa0; --nw-t: #f1eaf8;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-off); color: var(--ink); font-family: var(--sans); font-size: 15px; font-weight: 300; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    /* ── bar (matches the other MA103 pages) ─────────── */
+    .bar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--rule); backdrop-filter: blur(8px); }
+    .bar-in { width: min(1080px, 100%); margin: 0 auto; padding: 0 32px; min-height: 56px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .bar-home { font-family: var(--serif); font-size: 17px; color: var(--black); text-decoration: none; white-space: nowrap; }
+    .bar-id { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-right: auto; padding-left: 14px; border-left: 1px solid var(--rule); }
+    .bar-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .bar-links a { font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; white-space: nowrap; }
+    .bar-links a:hover { color: var(--black); border-bottom-color: var(--black); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .btn, .switch { background: #fff; border: 1px solid var(--rule); padding: 4px 11px; font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); transition: .15s; }
+    .btn:hover, .switch:hover { border-color: var(--black); color: var(--black); }
+    .switch { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; }
+    .switch .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+    .switch[aria-pressed="true"] { background: var(--black); border-color: var(--black); color: #fff; }
+    .switch[aria-pressed="true"] .dot { background: #fff; }
+    .btn:focus-visible, .switch:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+    .wrap { width: min(880px, 100%); margin: 0 auto; padding: 0 32px 96px; }
+    .intro { padding: 56px 0 28px; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.6vw, 42px); line-height: 1.1; color: var(--black); margin-bottom: 8px; }
+    .sub { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--mid); margin-bottom: 22px; }
+    .callout { background: #fff; border: 1px solid var(--rule); border-left: 2px solid var(--black); padding: 16px 20px; margin: 0 0 18px; font-size: 14px; }
+    .callout p + p { margin-top: 10px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; font-size: 12.5px; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+    /* ── the card: two letter-size sides ─────────────── */
+    .side {
+      width: 8.5in; min-height: 11in; margin: 0 auto 28px; background: #fff;
+      padding: .32in .34in; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 6px 24px rgba(0,0,0,.06);
+      font-size: 8.5pt; line-height: 1.34; font-weight: 400; color: var(--ink);
+      display: flex; flex-direction: column;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .side-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid var(--black); padding-bottom: 3px; margin-bottom: 6px; }
+    .side-head b { font-family: var(--serif); font-size: 13pt; font-weight: 500; color: var(--black); }
+    .side-head span { font-size: 6.8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; flex: 1; align-content: start; }
+    .blk { border: 1.2px solid var(--c); border-radius: 3px; overflow: hidden; break-inside: avoid; }
+    .blk > h2 { background: var(--c); color: #fff; font-size: 8pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; display: flex; justify-content: space-between; }
+    .blk > h2 small { font-weight: 400; letter-spacing: .04em; opacity: .9; font-size: 6.6pt; }
+    .blk .in { padding: 3px 6px 4px; }
+    .blk.b1 { --c: var(--b1); --t: var(--b1-t); }
+    .blk.b2 { --c: var(--b2); --t: var(--b2-t); }
+    .blk.la { --c: var(--la); --t: var(--la-t); }
+    .blk.lp { --c: var(--lp); --t: var(--lp-t); }
+    .blk.nw { --c: var(--nw); --t: var(--nw-t); }
+    .blk.bk { --c: var(--black); --t: #f2f2f0; }
+    .span2 { grid-column: 1 / -1; }
+    .it { padding: 2px 0; border-bottom: .6px dotted #cfcfcf; }
+    .it:last-child { border-bottom: 0; }
+    .it > b:first-child { color: var(--c); font-weight: 600; }
+    .f { font-family: var(--serif); font-size: 10pt; white-space: nowrap; }
+    .var { font-family: var(--serif); font-style: italic; }
+    .say { display: block; background: var(--t); border-left: 2px solid var(--c); padding: 1px 4px; margin: 2px 0 1px; font-style: italic; }
+    .trap { font-weight: 600; color: var(--black); }
+    .S { display: inline-block; font-size: 5.8pt; font-weight: 600; color: var(--c); border: .8px solid var(--c); border-radius: 50%; width: 9px; height: 9px; line-height: 7.6px; text-align: center; vertical-align: 1px; margin-left: 2px; }
+    .tbl { width: 100%; border-collapse: collapse; margin: 2px 0; }
+    .tbl td, .tbl th { border: .6px solid #cfcfcf; padding: 1px 3px; text-align: left; vertical-align: top; font-weight: 400; }
+    .tbl th { background: var(--t); font-weight: 600; }
+    .frac { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .9em; line-height: 1.05; }
+    .frac .n { border-bottom: .8px solid currentColor; padding: 0 .25em; }
+    .frac .d { padding: 0 .25em; }
+    .foot { margin-top: 6px; font-size: 6.4pt; color: var(--dim); display: flex; justify-content: space-between; gap: 10px; }
+
+    /* ── drills ──────────────────────────────────────── */
+    .drills { background: #fff; border: 1px solid var(--rule); padding: 28px 30px; margin-top: 20px; }
+    .drills h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; color: var(--black); }
+    .drills > p { font-size: 14px; color: var(--mid); margin: 6px 0 4px; }
+    .dgroup { margin-top: 26px; }
+    .dgroup h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--black); border-bottom: 2px solid var(--c); padding-bottom: 2px; margin-bottom: 6px; display: flex; align-items: baseline; gap: 10px; }
+    .dgroup h3 small { font-family: var(--sans); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--c); font-weight: 600; }
+    .dgroup.b1 { --c: var(--b1); } .dgroup.b2 { --c: var(--b2); } .dgroup.la { --c: var(--la); } .dgroup.lp { --c: var(--lp); } .dgroup.nw { --c: var(--nw); }
+    .drill { display: grid; grid-template-columns: 34px 1fr; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--rule-lt); font-size: 14px; }
+    .drill .n { font-family: var(--mono); font-size: 12px; color: var(--c); font-weight: 600; padding-top: 2px; }
+    .drill .a { grid-column: 2; font-family: var(--mono); font-size: 12.5px; background: var(--bg-off); border-left: 2px solid var(--c); padding: 3px 9px; }
+
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--faint); line-height: 1.8; }
+    footer a { color: var(--mid); }
+    .byline { font-family: var(--serif); font-size: 16px; margin-bottom: 8px; }
+    .byline a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+
+    /* phones and narrow windows: the card reflows instead of shrinking to unreadable */
+    @media screen and (max-width: 860px) {
+      .side { width: 100%; min-height: 0; padding: 16px; font-size: 12.5px; }
+      .cols { grid-template-columns: 1fr; }
+      .f { font-size: 14px; white-space: normal; }
+      .blk > h2 { font-size: 11px; } .blk > h2 small { font-size: 10px; }
+      .S { font-size: 8px; width: 12px; height: 12px; line-height: 10px; }
+      .side-head b { font-size: 18px; } .side-head span { font-size: 10px; }
+      .foot { font-size: 10px; flex-direction: column; }
+    }
+    @media screen and (max-width: 620px) {
+      .wrap { padding: 0 16px 72px; }
+      .bar-in { padding: 8px 16px; gap: 9px; }
+      .bar-id { display: none; }
+      .drills { padding: 20px 16px; }
+    }
+
+    @page { size: letter; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .bar, .intro, footer, .noprint { display: none !important; }
+      .wrap { width: auto; padding: 0; }
+      .side { box-shadow: none; margin: 0; width: 8.5in; height: 11in; min-height: 0; overflow: hidden; break-after: page; }
+      body.print-drills .side { display: none; }
+      body:not(.print-drills) .drills { display: none; }
+      .drills { border: 0; padding: .5in; margin: 0; }
+      .drill { break-inside: avoid; font-size: 11pt; }
+      .dgroup h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bar noprint">
+  <div class="bar-in">
+    <a class="bar-home" href="index.html">&#8592; Dennis Pezan</a>
+    <div class="bar-id">MA103 &middot; TEE Card &middot; 40 drills</div>
+    <nav class="bar-links"><a href="ma103-tee.html">TEE Practice</a><a href="ma103-tutoring.html">All Resources</a></nav>
+    <button class="switch" id="keytog" type="button" aria-pressed="false"><span class="dot"></span>Drill answers</button>
+    <button class="btn" id="pcard" type="button">Print card</button>
+    <button class="btn" id="pdrill" type="button">Print drills</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>TEE Reference Card</h1>
+    <p class="sub">Every block on one sheet of paper, front and back, in five colors</p>
+    <div class="callout">
+      <p><b>How to use it.</b> Print it double-sided on one sheet of letter paper. Then take a blank sheet of the same size and <b>copy it by hand</b> with the same five pens. The layout is two columns of boxes per side so it copies cleanly. Writing it out is the first round of studying; the drills below are the second.</p>
+      <p><b>The circled <span style="display:inline-block;border:1px solid var(--ink);border-radius:50%;width:16px;height:16px;line-height:14px;text-align:center;font-size:10px;font-weight:600">S</span></b> marks a formula that appeared on a WPR 1, 2 or 3 equation sheet. Expect the TEE to attach those sheets, but confirm with your instructor. <b>Everything without an S was never given to you</b>: the interpretation sentences, the translation rules, the four assumptions, shadow prices, robust choices and the network models. That is the part to memorize.</p>
+      <div class="legend">
+        <span><i style="background:var(--b1)"></i>Blue &middot; Block 1 Descriptive</span>
+        <span><i style="background:var(--b2)"></i>Green &middot; Block 2 Predictive</span>
+        <span><i style="background:var(--la)"></i>Orange &middot; Linear algebra</span>
+        <span><i style="background:var(--lp)"></i>Red &middot; Linear programming</span>
+        <span><i style="background:var(--nw)"></i>Purple &middot; Networks</span>
+        <span><i style="background:var(--black)"></i>Black &middot; Points language</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ SIDE 1 ═══════════════ -->
+  <article class="side" aria-label="Card side 1">
+    <div class="side-head"><b>MA103 TEE Card &middot; Side 1</b><span>Descriptive &middot; Predictive &middot; Linear algebra &nbsp;|&nbsp; <span class="S" style="--c:var(--ink)">S</span> = on a WPR equation sheet</span></div>
+    <div class="cols">
+
+      <section class="blk b1">
+        <h2>Block 1 &middot; Descriptive <small>Lessons 1&ndash;7</small></h2>
+        <div class="in">
+          <div class="it"><b>3 question types.</b> <u>Descriptive</u>: summarize data you have. <u>Predictive</u>: estimate an outcome for a new, unobserved case. <u>Prescriptive</u>: decide what to do (decision variables, objective, constraints).</div>
+          <div class="it"><b>Mean</b> <span class="f"><span class="var">x&#772;</span> = &Sigma;<span class="var">x</span><sub>i</sub> / <span class="var">n</span></span><span class="S">S</span> &nbsp; <b>Median</b>: middle ordered value; <span class="var">n</span> even &rarr; average the two middle values<span class="S">S</span></div>
+          <div class="it"><b>Std dev</b> <span class="f"><span class="var">s</span> = &radic;[&Sigma;(<span class="var">x</span><sub>i</sub> &minus; <span class="var">x&#772;</span>)&sup2; / (<span class="var">n</span> &minus; 1)]</span><span class="S">S</span> <span class="trap">Divide by n &minus; 1.</span></div>
+          <div class="it"><b>z-score</b> <span class="f"><span class="var">z</span> = (<span class="var">x</span> &minus; <span class="var">x&#772;</span>) / <span class="var">s</span></span><span class="S">S</span> &nbsp;Outlier screen |<span class="var">z</span>| &gt; 2.5 flags, never deletes.
+            <span class="say">"___ is 1.38 standard deviations above the mean [variable]."</span></div>
+          <div class="it"><b>Center/spread.</b> Skewed or outliers &rarr; median &amp; IQR. Symmetric &rarr; mean &amp; <span class="var">s</span>. Unusual &ne; erroneous: check context before removing.</div>
+          <div class="it"><b>Composite z model</b> <span class="f"><span class="var">R</span> = <span class="var">z</span><sub>1</sub> + <span class="var">z</span><sub>2</sub> &minus; <span class="var">z</span><sub>3</sub></span>: equal coefficients = <b>equal importance</b>; negative sign = <b>opposite direction</b>. Name both.</div>
+          <div class="it"><b>Correlation</b> &minus;1 &le; <span class="var">r</span> &le; 1. Strength = <b>|r| (magnitude)</b>, direction = sign. Linear only. <span class="trap">Correlation is not causation.</span> Random scatter pushes <span class="var">r</span> toward 0.</div>
+          <div class="it"><b>Variables.</b> Categorical vs numerical (discrete = counts, continuous = measured). Data dictionary: name, type, units, meaning.</div>
+          <div class="it"><b>Caption</b> = what the figure shows + key takeaway + why it matters, with variables and units.</div>
+        </div>
+      </section>
+
+      <section class="blk b2">
+        <h2>Block 2 &middot; Predictive <small>Lessons 8&ndash;21</small></h2>
+        <div class="in">
+          <div class="it"><b>Line</b> <span class="f"><span class="var">&ycirc;</span> = <span class="var">b</span><sub>0</sub> + <span class="var">b</span><sub>1</sub><span class="var">x</span></span>
+            <span class="say">Slope: "For each additional [1 unit of x], the predicted [y] increases/decreases by b&#8321; [y units], on average."</span>
+            <span class="say">Intercept: "Predicted [y] when [x] = 0." Meaningful only if x = 0 is inside the training range.</span></div>
+          <div class="it"><b>R&sup2;</b> <span class="say">"R&sup2;% of the variation in [y] is explained by the model using [x]."</span></div>
+          <div class="it"><b>Residual</b> <span class="f"><span class="var">e</span> = <span class="var">y</span> &minus; <span class="var">&ycirc;</span></span> (actual &minus; predicted). + under-predicted, &minus; over-predicted. Mean of residuals = 0 always: not evidence of anything.</div>
+          <div class="it"><b>MAE</b> <span class="f">= &Sigma;|<span class="var">e</span><sub>i</sub>| / <span class="var">n</span></span> &nbsp;in <span class="var">y</span>'s units. <span class="trap">Absolute values first.</span></div>
+          <div class="it"><b>Residual plot</b> (vs fitted): random band = linear OK; curve = nonlinear; fan = spread grows.</div>
+          <div class="it"><b>Train/test.</b> Fit on train (~80%), judge on test. <b>Overfit</b>: low train error, much higher test error. Choose the lowest <b>test</b> MAE that is consistent with train MAE.</div>
+          <div class="it"><b>Extrapolation</b>: x outside the training range. Say the word and cite the range.</div>
+          <div class="it"><b>Mean model</b>: predict <span class="var">y&#772;</span> for everyone (baseline). Nonlinear trendlines (exp, log, power, poly): compare by test error.</div>
+          <div class="it"><b>KNN</b> distance <span class="f"><span class="var">d</span> = &radic;[(<span class="var">x</span><sub>2</sub>&minus;<span class="var">x</span><sub>1</sub>)&sup2; + (<span class="var">y</span><sub>2</sub>&minus;<span class="var">y</span><sub>1</sub>)&sup2;]</span><span class="S">S</span>. Standardize with <b>training</b> mean and <span class="var">s</span> so no feature dominates the distance. Majority vote of <span class="var">k</span> nearest. Start <span class="var">k</span> &asymp; &radic;<span class="var">n</span><sub>train</sub>, odd (no ties). Small <span class="var">k</span> = noisy; large <span class="var">k</span> = oversmoothed.</div>
+        </div>
+      </section>
+
+      <section class="blk la span2">
+        <h2>Mini block &middot; Linear algebra <small>Lessons 23&ndash;32</small></h2>
+        <div class="in" style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px">
+          <div>
+            <div class="it"><b>Magnitude</b> <span class="f">|<span class="var">v</span>| = &radic;(<span class="var">v</span><sub>1</sub>&sup2; + &hellip; + <span class="var">v</span><sub>n</sub>&sup2;)</span><span class="S">S</span> &nbsp;<b>Unit</b> <span class="f"><span class="var">v&#770;</span> = <span class="var">v</span>/|<span class="var">v</span>|</span><span class="S">S</span>, exact fractions, check |<span class="var">v&#770;</span>| = 1</div>
+            <div class="it"><b>Basis</b> <span class="f"><span class="var">v</span> = <span class="var">v</span><sub>1</sub><span class="var">&icirc;</span> + <span class="var">v</span><sub>2</sub><span class="var">&jcirc;</span> + <span class="var">v</span><sub>3</sub><span class="var">k&#770;</span></span><span class="S">S</span>. <span class="var">&jcirc;</span> = [0,1,0]: 1 in feature 2, <b>0 in the rest</b>. Write the hats.</div>
+            <div class="it"><b>Vector A&rarr;B</b> = (<span class="var">x</span><sub>2</sub>&minus;<span class="var">x</span><sub>1</sub>, <span class="var">y</span><sub>2</sub>&minus;<span class="var">y</span><sub>1</sub>)<span class="S">S</span>. Add/subtract by component; scalar multiplies every component. "+1 point each" = add vector; "3&times; too high" = multiply by &frac13;.</div>
+            <div class="it"><b>Dot</b> <span class="f"><span class="var">u</span>&middot;<span class="var">v</span> = &Sigma;<span class="var">u</span><sub>i</sub><span class="var">v</span><sub>i</sub> = |<span class="var">u</span>||<span class="var">v</span>|cos&theta;</span><span class="S">S</span> &rarr; a scalar.</div>
+            <div class="it"><b>Cosine similarity</b> <span class="f">cos&theta; = <span class="frac"><span class="n"><span class="var">u</span>&middot;<span class="var">v</span></span><span class="d">|<span class="var">u</span>||<span class="var">v</span>|</span></span></span>. Closer to 1 = more similar direction (profile). Dot = 0 &rarr; &perp;. Scalar multiple &rarr; parallel, cos = 1 (same direction, different magnitude). &theta; = cos<sup>&minus;1</sup>, in degrees.</div>
+          </div>
+          <div>
+            <div class="it"><b>Dimensions</b> (<span class="var">m</span>&times;<span class="var">n</span>)(<span class="var">n</span>&times;<span class="var">p</span>) = <span class="var">m</span>&times;<span class="var">p</span>; inner numbers must match. <span class="var">AB</span> &ne; <span class="var">BA</span>. Transpose swaps rows and columns. <span class="var">R</span> 30&times;3: <span class="var">R</span><sup>T</sup><span class="var">R</span> 3&times;3, <span class="var">RR</span><sup>T</sup> 30&times;30.</div>
+            <div class="it"><b>Score</b> <span class="f"><span class="var">s</span> = <span class="var">X</span><span class="var">w</span></span>: rows of <span class="var">X</span> = records, each entry of <span class="var">s</span> = one record's weighted score (row &middot; weights).</div>
+            <div class="it"><b>2&times;2</b> <span class="f">det = <span class="var">ad</span> &minus; <span class="var">bc</span></span><span class="S">S</span> &nbsp;<span class="f"><span class="var">A</span><sup>&minus;1</sup> = <span class="frac"><span class="n">1</span><span class="d">det</span></span>[<span class="var">d</span>, &minus;<span class="var">b</span>; &minus;<span class="var">c</span>, <span class="var">a</span>]</span><span class="S">S</span> &nbsp;<span class="f"><span class="var">Ax</span> = <span class="var">b</span> &rarr; <span class="var">x</span> = <span class="var">A</span><sup>&minus;1</sup><span class="var">b</span></span><span class="S">S</span></div>
+            <div class="it"><b>det &ne; 0</b> &hArr; invertible &hArr; unique solution. <b>det = 0</b>: none or infinitely many.</div>
+            <div class="it"><b>Row reduction</b>: swap, scale, add a multiple of a row. Last row 0 = <span class="var">c</span> (<span class="var">c</span> &ne; 0) &rarr; none; 0 = 0 &rarr; infinite; otherwise unique.</div>
+            <div class="it"><b>Word problem</b>: define variables <b>with units</b> &rarr; system &rarr; matrix form &rarr; solve &rarr; interpret &rarr; round <b>down</b> to a whole safe number when there is a limit.</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <div class="foot"><span>Unofficial study aid prepared by the MA103 CIC &middot; AY27-1</span><span>Blue &middot; Green &middot; Orange on this side</span></div>
+  </article>
+
+  <!-- ═══════════════ SIDE 2 ═══════════════ -->
+  <article class="side" aria-label="Card side 2">
+    <div class="side-head"><b>MA103 TEE Card &middot; Side 2</b><span>Linear programming &middot; Networks &middot; Points language</span></div>
+    <div class="cols">
+
+      <section class="blk lp">
+        <h2>Block 3 &middot; LP formulation <small>Lessons 34&ndash;43</small></h2>
+        <div class="in">
+          <div class="it"><b>Checklist</b> (each is a rubric line): &#9312; decision variables: quantity + <b>units</b> + verb (bought, sold, shipped) &#9313; <b>max</b> or <b>min</b> as a directive (not "max =") &#9314; <b>subject to</b> &#9315; every constraint, labeled &#9316; <b>non-negativity</b>.</div>
+          <div class="it"><b>Standard form</b> <span class="f">min &Sigma;<span class="var">c</span><sub>j</sub><span class="var">x</span><sub>j</sub> s.t. &Sigma;<span class="var">a</span><sub>ij</sub><span class="var">x</span><sub>j</sub> &ge; <span class="var">b</span><sub>i</sub>, <span class="var">x</span><sub>j</sub> &ge; 0</span><span class="S">S</span></div>
+          <div class="it"><b>Translate</b>
+            <table class="tbl">
+              <tr><td>at least, minimum, demand</td><td>&ge;</td></tr>
+              <tr><td>at most, no more than, available</td><td>&le;</td></tr>
+              <tr><td>at least as many A as B</td><td><span class="var">x</span><sub>A</sub> &minus; <span class="var">x</span><sub>B</sub> &ge; 0</td></tr>
+              <tr><td>A at least twice B</td><td><span class="var">x</span><sub>A</sub> &minus; 2<span class="var">x</span><sub>B</sub> &ge; 0</td></tr>
+              <tr><td>A at most 40% of total</td><td>0.6<span class="var">x</span><sub>A</sub> &minus; 0.4<span class="var">x</span><sub>B</sub> &le; 0</td></tr>
+              <tr><td>|A &minus; B| &le; <span class="var">k</span></td><td>A &minus; B &le; <span class="var">k</span> <b>and</b> B &minus; A &le; <span class="var">k</span></td></tr>
+            </table></div>
+          <div class="it"><b>4 assumptions</b>
+            <table class="tbl">
+              <tr><th>Proportionality</th><td>contribution &prop; <span class="var">x</span>; violated by bulk discounts</td></tr>
+              <tr><th>Additivity</th><td>totals just add; violated by interaction</td></tr>
+              <tr><th>Divisibility</th><td>fractions OK; violated by whole units only</td></tr>
+              <tr><th>Certainty</th><td>parameters known; violated by uncertain demand</td></tr>
+            </table></div>
+          <div class="it"><b>Feasible region</b> <span class="say">"All [x&#8321;, x&#8322; in context] combinations that satisfy every constraint: every possible plan."</span></div>
+          <div class="it"><b>Data-driven parameters.</b> Stable data &rarr; mean/median. <b>Trend over time &rarr; regression forecast.</b> Bad data &rarr; bad RHS &rarr; infeasible plan.</div>
+        </div>
+      </section>
+
+      <section class="blk lp">
+        <h2>Block 3 &middot; Solving &amp; what-if <small>Lessons 40&ndash;52</small></h2>
+        <div class="in">
+          <div class="it"><b>Corner points.</b> Set the two lines equal and <b>solve the system on paper</b> (reading off the graph earned 4 of 20). Evaluate the objective at every corner. Max &rarr; largest, min &rarr; smallest.
+            <span class="say">"Buy 15 water and 15 sports-drink pallets for a minimum cost of $8,250."</span></div>
+          <div class="it"><b>Level curves</b> <span class="f"><span class="var">c</span><sub>1</sub><span class="var">x</span><sub>1</sub> + <span class="var">c</span><sub>2</sub><span class="var">x</span><sub>2</sub> = <span class="var">Z</span></span>, slope &minus;<span class="var">c</span><sub>1</sub>/<span class="var">c</span><sub>2</sub>. Slide in the improving direction; the last feasible point touched is optimal.</div>
+          <div class="it"><b>Binding</b>: LHS = RHS at the optimum; the optimum sits on that line; the resource is used up. <span class="say">"At the optimal plan we use exactly all ___, which is what stops us from ___."</span></div>
+          <div class="it"><b>Range of optimality</b> for <span class="var">c</span><sub>j</sub>: <span class="var">c</span><sub>1</sub>/<span class="var">c</span><sub>2</sub> must stay between the two <b>binding</b> lines' slope ratios. Check with neighbors: <span class="var">Z</span>(opt) &le; <span class="var">Z</span>(each neighbor) for min (&ge; for max). <span class="trap">Solve for the coefficient asked.</span></div>
+          <div class="it"><b>Shadow price</b> = change in optimal objective per +1 unit of RHS.
+            <span class="say">"If [resource] increases from 40 to 41 [units], total [cost] decreases by [2 minutes]."</span> Non-binding &rarr; 0. Say <b>direction and amount</b>.</div>
+          <div class="it"><b>What-if.</b> RHS <span class="var">b</span><sub>i</sub> moves a line &rarr; <b>feasible region</b> changes. Coefficient <span class="var">c</span><sub>j</sub> &rarr; <b>level-curve slope</b> changes. A wrong <span class="var">b</span><sub>i</sub> is worse: the plan can be infeasible.</div>
+          <div class="it"><b>Robust</b>: use the worst case of the range. &le; capacity &rarr; <b>smallest</b>. &ge; requirement &rarr; <b>largest</b>. <span class="say">"Guarantees the plan stays feasible for any value in the range."</span> Say feasible, not just "worst case."</div>
+          <div class="it"><b>Competing stakeholders</b>: different objectives on the same region give different optima. Show the other side's value at your plan.</div>
+        </div>
+      </section>
+
+      <section class="blk nw span2">
+        <h2>Block 3 &middot; Network optimization <small>Lessons 53&ndash;60</small></h2>
+        <div class="in" style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px">
+          <div>
+            <div class="it"><b>Nodes</b> <span class="var">b</span><sub>i</sub>: supply +, demand &minus;, transshipment 0. <b>Arcs</b> directed, cost <span class="var">c</span><sub>ij</sub>, capacity <span class="var">u</span><sub>ij</sub>. <span class="var">x</span><sub>ij</sub> = amount on arc <span class="var">i</span>&rarr;<span class="var">j</span> (units!).</div>
+            <div class="it"><b>Min cost flow</b> <span class="f">min &Sigma;&Sigma;<span class="var">c</span><sub>ij</sub><span class="var">x</span><sub>ij</sub></span>; every node <span class="f"><b>Out &minus; In = <span class="var">b</span><sub>i</sub></b></span>; <span class="f">0 &le; <span class="var">x</span><sub>ij</sub> &le; <span class="var">u</span><sub>ij</sub></span><span class="S">S</span>. &Sigma;<span class="var">b</span><sub>i</sub> = 0 or it is infeasible.</div>
+            <div class="it"><b>Transportation</b><span class="S">S</span>: supply &rarr; demand directly. <span class="f">&Sigma;<sub>j</sub><span class="var">x</span><sub>ij</sub> = <span class="var">s</span><sub>i</sub></span>, <span class="f">&Sigma;<sub>i</sub><span class="var">x</span><sub>ij</sub> = <span class="var">d</span><sub>j</sub></span> (or 0 &minus; In = &minus;<span class="var">d</span><sub>j</sub>). Supply &gt; demand &rarr; supply <b>&le;</b>. Demand &gt; supply &rarr; infeasible; add a <b>dummy</b> source.</div>
+          </div>
+          <div>
+            <div class="it"><b>Max flow</b>: no costs. Add arc T&rarr;S, <span class="f">max <span class="var">x</span><sub>TS</sub></span>; Out &minus; In = 0 at every node; <span class="var">x</span><sub>ij</sub> &le; <span class="var">u</span><sub>ij</sub>. Max flow = capacity of the smallest cut (the bottleneck roads).</div>
+            <div class="it"><b>Shortest path</b>: <span class="f"><span class="var">b</span><sub>S</sub> = +1, <span class="var">b</span><sub>T</sub> = &minus;1</span>, others 0; min &Sigma;<span class="var">c</span><sub>ij</sub><span class="var">x</span><sub>ij</sub>. Solver: <span class="var">x</span><sub>ij</sub> = 1 on the route, 0 off it.</div>
+            <div class="it"><b>Which model?</b>
+              <table class="tbl">
+                <tr><td>Ship supply &rarr; demand directly, cost per unit</td><td>Transportation</td></tr>
+                <tr><td>Hubs in between, costs and capacities</td><td>Min cost flow</td></tr>
+                <tr><td>Most volume S &rarr; T, capacities only</td><td>Max flow</td></tr>
+                <tr><td>Fastest/cheapest route, one origin to one destination</td><td>Shortest path</td></tr>
+              </table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk bk span2">
+        <h2>Points language <small>what every rubric pays for</small></h2>
+        <div class="in" style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px">
+          <div>
+            <div class="it"><b>Show the work.</b> The system of equations, the squared deviations, the row operations. A bare answer earns partial credit at best.</div>
+            <div class="it"><b>Context + units, every time.</b> Pallets, minutes, dollars, cadets. Name the variable, not "x."</div>
+          </div>
+          <div>
+            <div class="it"><b>Use course words.</b> Magnitude, extrapolation, overfitting, binding, feasible, worst case, same direction.</div>
+            <div class="it"><b>Answer the question asked.</b> Which coefficient? Max or min? Whole cases? Two sentences means two.</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <div class="foot"><span>Unofficial study aid prepared by the MA103 CIC &middot; AY27-1 &middot; Not drawn from any secured assessment</span><span>Red &middot; Purple &middot; Black on this side</span></div>
+  </article>
+
+  <!-- ═══════════════ DRILLS ═══════════════ -->
+  <section class="drills" id="drills">
+    <h2>Rapid Drills</h2>
+    <p>Forty items, color-matched to the card. Pencil and paper first, calculator only where a square root forces it. Use the <b>Drill answers</b> switch to check.</p>
+
+    <div class="dgroup b1"><h3>Descriptive <small>Blue</small></h3>
+      <div class="drill"><span class="n">1</span><span>z-score: <span class="var">x</span> = 82, <span class="var">x&#772;</span> = 70, <span class="var">s</span> = 8</span><span class="a keybox" hidden>z = 12/8 = 1.5</span></div>
+      <div class="drill"><span class="n">2</span><span>z-score: <span class="var">x</span> = 61, <span class="var">x&#772;</span> = 70, <span class="var">s</span> = 6</span><span class="a keybox" hidden>z = &minus;9/6 = &minus;1.5 (1.5 standard deviations below the mean)</span></div>
+      <div class="drill"><span class="n">3</span><span>A ruck time has <span class="var">z</span> = &minus;2.0; mean 180 min, <span class="var">s</span> = 12 min. What was the time?</span><span class="a keybox" hidden>x = 180 + (&minus;2.0)(12) = 156 min</span></div>
+      <div class="drill"><span class="n">4</span><span>Sample standard deviation of 2, 4, 6</span><span class="a keybox" hidden>mean 4; squared deviations 4, 0, 4; sum 8; 8/(3&minus;1) = 4; s = 2</span></div>
+      <div class="drill"><span class="n">5</span><span>Median of 5, 9, 3, 7</span><span class="a keybox" hidden>ordered 3, 5, 7, 9 &rarr; (5 + 7)/2 = 6</span></div>
+      <div class="drill"><span class="n">6</span><span>Strongest linear relationship: <span class="var">r</span> = 0.62, &minus;0.79, 0.05?</span><span class="a keybox" hidden>&minus;0.79: largest magnitude |r|</span></div>
+      <div class="drill"><span class="n">7</span><span>Composite <span class="var">R</span> = <span class="var">z</span><sub>1</sub> + <span class="var">z</span><sub>2</sub> &minus; <span class="var">z</span><sub>3</sub> with z's (0.5, 1.0, &minus;0.8)</span><span class="a keybox" hidden>0.5 + 1.0 + 0.8 = 2.3</span></div>
+    </div>
+
+    <div class="dgroup b2"><h3>Predictive <small>Green</small></h3>
+      <div class="drill"><span class="n">8</span><span><span class="var">&ycirc;</span> = 50 + 2<span class="var">x</span>. At <span class="var">x</span> = 10 the actual <span class="var">y</span> = 73. Residual?</span><span class="a keybox" hidden>&ycirc; = 70; e = 73 &minus; 70 = +3 (under-predicted)</span></div>
+      <div class="drill"><span class="n">9</span><span>MAE of residuals 4, &minus;6, 2, &minus;4</span><span class="a keybox" hidden>(4 + 6 + 2 + 4)/4 = 4</span></div>
+      <div class="drill"><span class="n">10</span><span>Train MAE 2.1, test MAE 9.8. Diagnosis?</span><span class="a keybox" hidden>Overfitting: fits training data, does not generalize</span></div>
+      <div class="drill"><span class="n">11</span><span>Interpret: ruck time (min) = 214 &minus; 1.2(training miles per week)</span><span class="a keybox" hidden>Each additional training mile per week, predicted ruck time decreases by 1.2 minutes on average</span></div>
+      <div class="drill"><span class="n">12</span><span>Distance between (1, 2) and (4, 6)</span><span class="a keybox" hidden>&radic;(9 + 16) = 5</span></div>
+      <div class="drill"><span class="n">13</span><span>Starting <span class="var">k</span> for <span class="var">n</span><sub>train</sub> = 80</span><span class="a keybox" hidden>&radic;80 = 8.94 &rarr; nearest odd integer 9</span></div>
+      <div class="drill"><span class="n">14</span><span>KNN, <span class="var">k</span> = 5: neighbors Yes, No, Yes, No, No</span><span class="a keybox" hidden>No (3 to 2)</span></div>
+    </div>
+
+    <div class="dgroup la"><h3>Linear algebra <small>Orange</small></h3>
+      <div class="drill"><span class="n">15</span><span>|&lang;2, &minus;3, 6&rang;|</span><span class="a keybox" hidden>&radic;(4 + 9 + 36) = 7</span></div>
+      <div class="drill"><span class="n">16</span><span>Unit vector of &lang;3, 4&rang;</span><span class="a keybox" hidden>&lang;3/5, 4/5&rang;</span></div>
+      <div class="drill"><span class="n">17</span><span>&lang;1, 2, 3&rang; &middot; &lang;4, &minus;5, 6&rang;</span><span class="a keybox" hidden>4 &minus; 10 + 18 = 12</span></div>
+      <div class="drill"><span class="n">18</span><span>Cosine similarity and angle between &lang;1, 0&rang; and &lang;1, 1&rang;</span><span class="a keybox" hidden>1/&radic;2 = 0.7071; &theta; = 45&deg;</span></div>
+      <div class="drill"><span class="n">19</span><span>det [[3, 2], [4, 5]]</span><span class="a keybox" hidden>15 &minus; 8 = 7</span></div>
+      <div class="drill"><span class="n">20</span><span>Inverse of [[2, 1], [5, 3]]</span><span class="a keybox" hidden>det = 6 &minus; 5 = 1 &rarr; [[3, &minus;1], [&minus;5, 2]]</span></div>
+      <div class="drill"><span class="n">21</span><span>Dimensions: (4&times;3)(3&times;2)? &nbsp;(3&times;2)(4&times;3)?</span><span class="a keybox" hidden>4&times;2; undefined (2 &ne; 4)</span></div>
+      <div class="drill"><span class="n">22</span><span>[[1, 2], [3, 4]] times [5, 6]<sup>T</sup></span><span class="a keybox" hidden>[5 + 12, 15 + 24] = [17, 39]</span></div>
+      <div class="drill"><span class="n">23</span><span>det(<span class="var">A</span>) = 0. What can you say about <span class="var">Ax</span> = <span class="var">b</span>?</span><span class="a keybox" hidden>A is not invertible: no solution or infinitely many, never a unique one</span></div>
+      <div class="drill"><span class="n">24</span><span>Write [7, 0, 2] with basis vectors</span><span class="a keybox" hidden>7&icirc; + 0&jcirc; + 2k&#770; (or 7&icirc; + 2k&#770;)</span></div>
+    </div>
+
+    <div class="dgroup lp"><h3>Linear programming <small>Red</small></h3>
+      <div class="drill"><span class="n">25</span><span>"At least twice as many trucks (<span class="var">x</span><sub>1</sub>) as trailers (<span class="var">x</span><sub>2</sub>)"</span><span class="a keybox" hidden>x&#8321; &minus; 2x&#8322; &ge; 0</span></div>
+      <div class="drill"><span class="n">26</span><span>"First-aid kits (<span class="var">x</span><sub>2</sub>) are at most 40% of all kits"</span><span class="a keybox" hidden>x&#8322; &le; 0.4(x&#8321; + x&#8322;) &rarr; &minus;0.4x&#8321; + 0.6x&#8322; &le; 0</span></div>
+      <div class="drill"><span class="n">27</span><span>Corner of <span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> = 10 and 2<span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> = 16</span><span class="a keybox" hidden>subtract: x&#8321; = 6, x&#8322; = 4</span></div>
+      <div class="drill"><span class="n">28</span><span>Corner of 3<span class="var">x</span><sub>1</sub> + 2<span class="var">x</span><sub>2</sub> = 120 and 2<span class="var">x</span><sub>1</sub> + 4<span class="var">x</span><sub>2</sub> = 160</span><span class="a keybox" hidden>double the first: 6x&#8321; + 4x&#8322; = 240; subtract: 4x&#8321; = 80 &rarr; x&#8321; = 20, x&#8322; = 30</span></div>
+      <div class="drill"><span class="n">29</span><span>Is 2<span class="var">x</span><sub>1</sub> + 3<span class="var">x</span><sub>2</sub> &le; 60 binding at (12, 10)?</span><span class="a keybox" hidden>24 + 30 = 54 &lt; 60: not binding, 6 units of slack, shadow price 0</span></div>
+      <div class="drill"><span class="n">30</span><span>Binding slopes &minus;1 and &minus;1/2; objective 30<span class="var">x</span><sub>1</sub> + <span class="var">c</span><span class="var">x</span><sub>2</sub>. Range for <span class="var">c</span>?</span><span class="a keybox" hidden>1/2 &le; 30/c &le; 1 &rarr; 30 &le; c &le; 60</span></div>
+      <div class="drill"><span class="n">31</span><span>Labor shadow price $4 (max profit). Labor goes 100 &rarr; 101 hours?</span><span class="a keybox" hidden>Profit increases by $4 (within the allowable range)</span></div>
+      <div class="drill"><span class="n">32</span><span>Robust RHS: capacity ranges 150&ndash;175 (&le;); demand ranges 40&ndash;55 (&ge;)</span><span class="a keybox" hidden>Capacity &le; 150; demand &ge; 55 (worst case of each)</span></div>
+      <div class="drill"><span class="n">33</span><span>"The fifth rental truck costs less than the first four." Which assumption fails?</span><span class="a keybox" hidden>Proportionality</span></div>
+      <div class="drill"><span class="n">34</span><span>Max problem, corners (0, 8), (4, 6), (7, 0); <span class="var">Z</span> = 3<span class="var">x</span><sub>1</sub> + 5<span class="var">x</span><sub>2</sub></span><span class="a keybox" hidden>Z = 40, 42, 21 &rarr; optimal (4, 6), Z = 42</span></div>
+    </div>
+
+    <div class="dgroup nw"><h3>Networks <small>Purple</small></h3>
+      <div class="drill"><span class="n">35</span><span>Node 4: flow in on arcs 1&rarr;4 and 2&rarr;4, out on 4&rarr;5, demand 10. Constraint?</span><span class="a keybox" hidden>x&#8324;&#8325; &minus; (x&#8321;&#8324; + x&#8322;&#8324;) = &minus;10</span></div>
+      <div class="drill"><span class="n">36</span><span>Supplies 100 and 80; demands 60, 70, 40. Which constraints are &le;?</span><span class="a keybox" hidden>Supply 180 &gt; demand 170: supply constraints &le;; demand =</span></div>
+      <div class="drill"><span class="n">37</span><span>Shortest path: <span class="var">b</span> at the start, the finish, and every other node?</span><span class="a keybox" hidden>+1, &minus;1, 0</span></div>
+      <div class="drill"><span class="n">38</span><span>Only two arcs enter T, capacities 6 and 9; all other arcs are large. Max flow?</span><span class="a keybox" hidden>15 (that cut is the bottleneck)</span></div>
+      <div class="drill"><span class="n">39</span><span>Routes S&rarr;A&rarr;T (4, 5) and S&rarr;B&rarr;T (3, 7). Shortest?</span><span class="a keybox" hidden>S&rarr;A&rarr;T = 9 (vs 10)</span></div>
+      <div class="drill"><span class="n">40</span><span>Rail hub with no supply or demand: <span class="var">b</span> = ?</span><span class="a keybox" hidden>0 (transshipment: Out = In)</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="byline"><a href="index.html">Dennis Pezan</a></div>
+    MA103 Data-Driven Modeling &middot; AY27-1 &middot; Unofficial study material prepared by the course CIC. Built from published lesson objectives and graded events after their release from academic security. It is not drawn from any secured assessment.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var tog = document.getElementById('keytog');
+  var keys = Array.prototype.slice.call(document.querySelectorAll('.keybox'));
+  function setKeys(on){
+    tog.setAttribute('aria-pressed', on ? 'true' : 'false');
+    keys.forEach(function(k){ k.hidden = !on; });
+    try { localStorage.setItem('ma103.teecard.key', on ? '1' : '0'); } catch(e){}
+  }
+  tog.addEventListener('click', function(){ setKeys(tog.getAttribute('aria-pressed') !== 'true'); });
+  var saved = '0';
+  try { saved = localStorage.getItem('ma103.teecard.key') || '0'; } catch(e){}
+  setKeys(saved === '1');
+  function printAs(mode){
+    document.body.classList.toggle('print-drills', mode === 'drills');
+    window.print();
+  }
+  document.getElementById('pcard').addEventListener('click', function(){ printAs('card'); });
+  document.getElementById('pdrill').addEventListener('click', function(){ printAs('drills'); });
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('print-drills'); });
+})();
+</script>
+</body>
+</html>

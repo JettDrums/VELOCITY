@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MA103 TEE Practice | Dennis Pezan</title>
+  <meta name="description" content="Cumulative TEE practice examination for MA103 Data-Driven Modeling: descriptive, predictive and prescriptive modeling, linear algebra, linear programming and network optimization, with a full answer key.">
+  <link rel="canonical" href="https://dennis-pezan.com/ma103-tee.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dennis-pezan.com/ma103-tee.html">
+  <meta property="og:title" content="MA103 TEE Practice | Dennis Pezan">
+  <meta property="og:description" content="Cumulative TEE practice for MA103 Data-Driven Modeling, with answer key.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230d0d0d'/><text x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23ffffff' text-anchor='middle'>DP</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #0d0d0d;
+      --ink:    #1a1a1a;
+      --mid:    #4a4a4a;
+      --dim:    #767676;
+      --faint:  #9a9a9a;
+      --rule:   #d8d8d8;
+      --rule-lt:#ececea;
+      --bg:     #ffffff;
+      --bg-off: #f7f7f5;
+      --serif:  'EB Garamond', Georgia, serif;
+      --sans:   'Inter', -apple-system, 'Segoe UI', sans-serif;
+      --mono:   ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(880px, 100%); margin: 0 auto; padding: 0 32px 96px; }
+
+    /* ── sticky control bar ──────────────────────────── */
+    .bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(8px);
+    }
+    .bar-in {
+      width: min(1080px, 100%); margin: 0 auto;
+      padding: 0 32px; min-height: 56px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .bar-home {
+      font-family: var(--serif); font-size: 17px; color: var(--black);
+      text-decoration: none; white-space: nowrap;
+    }
+    .bar-id {
+      font-size: 11px; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--dim); margin-right: auto;
+      padding-left: 14px; border-left: 1px solid var(--rule);
+    }
+    .bar-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .bar-links a {
+      font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent;
+      padding-bottom: 2px; white-space: nowrap;
+    }
+    .bar-links a:hover { color: var(--black); border-bottom-color: var(--black); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .btn {
+      background: none; border: 1px solid var(--rule); padding: 4px 11px;
+      font-size: 10.5px; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--mid); transition: .15s;
+    }
+    .btn:hover { border-color: var(--black); color: var(--black); }
+    .btn:focus-visible, .switch:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+    .switch {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: none; border: 1px solid var(--rule); padding: 5px 12px;
+      font-size: 10.5px; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--mid); transition: .15s;
+    }
+    .switch .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); flex: none; }
+    .switch[aria-pressed="true"] { background: var(--black); border-color: var(--black); color: #fff; }
+    .switch[aria-pressed="true"] .dot { background: #fff; }
+
+
+    /* ── document body ───────────────────────────────── */
+    .exam-head { padding-top: 64px; }
+    h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(30px, 4.6vw, 42px); line-height: 1.1;
+      color: var(--black); margin-bottom: 8px; text-wrap: balance;
+    }
+    .sub { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--mid); margin-bottom: 22px; }
+
+    .callout {
+      background: var(--bg-off); border: 1px solid var(--rule);
+      border-left: 2px solid var(--black); padding: 16px 20px; margin: 0 0 24px; font-size: 14px;
+    }
+    .callout p { margin: 0; }
+    .callout p + p { margin-top: 10px; }
+
+    .meta {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+      border: 1px solid var(--rule); margin-bottom: 28px;
+    }
+    .meta div { padding: 12px 16px; border-right: 1px solid var(--rule); }
+    .meta div:last-child { border-right: 0; }
+    .meta dt {
+      font-size: 10px; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--faint); margin-bottom: 3px;
+    }
+    .meta dd { font-size: 16px; font-family: var(--serif); color: var(--black); font-variant-numeric: tabular-nums; }
+
+    ol.instr { margin: 0 0 28px; padding-left: 22px; font-size: 14px; }
+    ol.instr li { margin-bottom: 8px; padding-left: 4px; }
+
+    .sheet { border: 1px solid var(--rule); padding: 20px 22px; margin: 0 0 28px; }
+    .sheet h3 {
+      font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: 16px;
+    }
+    .sheet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px 28px; }
+    .sheet-item .cap {
+      font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--faint); display: block; margin-bottom: 3px;
+    }
+    .sheet-item .formula { margin: 0; font-size: 16px; justify-content: flex-start; }
+
+    .part-head { border-top: 2px solid var(--black); padding-top: 16px; margin: 64px 0 30px; }
+    .part-head .tags {
+      display: flex; gap: 9px; flex-wrap: wrap; align-items: baseline;
+      font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--faint);
+    }
+    .part-head .tags b { color: var(--black); font-weight: 600; }
+    h2.part { font-family: var(--serif); font-size: 30px; font-weight: 400; color: var(--black); margin: 6px 0 0; }
+    .part-head p.scope { margin: 10px 0 0; font-size: 13.5px; color: var(--dim); }
+
+    .q { margin: 0 0 34px; scroll-margin-top: 72px; }
+    .q-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; }
+    .q-num { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--black); flex: none; min-width: 28px; }
+    .q-body { flex: 1; min-width: 0; }
+    .flag {
+      font-size: 9.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--bg); background: var(--black); padding: 2px 8px; margin-left: 8px;
+      white-space: nowrap; vertical-align: 2px;
+    }
+    .pts {
+      font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--faint); white-space: nowrap; border: 1px solid var(--rule); padding: 2px 7px; flex: none; align-self: flex-start;
+    }
+    .q p { margin: 0 0 11px; }
+    .q ol.sub { margin: 12px 0 0; padding-left: 24px; }
+    .q ol.sub > li { margin-bottom: 14px; }
+    .q ul { margin: 11px 0; padding-left: 22px; }
+    .q li { margin-bottom: 5px; }
+
+    .write {
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--rule-lt) 27px, var(--rule-lt) 28px);
+      height: calc(28px * var(--n, 3)); margin: 12px 0 4px;
+    }
+    .blank { display: inline-block; min-width: 110px; border-bottom: 1px solid var(--rule); height: 1.15em; vertical-align: -.2em; }
+    .circle-pick { display: flex; gap: 40px; justify-content: center; margin: 18px 0; font-family: var(--serif); font-size: 21px; }
+    .circle-pick span { border: 1px solid var(--rule); border-radius: 40px; padding: 6px 30px; }
+
+    .tw { overflow-x: auto; margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    caption {
+      caption-side: top; text-align: left; font-size: 10.5px; font-weight: 500;
+      letter-spacing: .09em; text-transform: uppercase; color: var(--faint); padding-bottom: 8px;
+    }
+    th, td { border: 1px solid var(--rule); padding: 8px 11px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { background: var(--bg-off); font-weight: 500; font-size: 12.5px; white-space: nowrap; color: var(--ink); }
+    td.fill { background: #fcfcfb; height: 34px; }
+    tfoot td { background: var(--bg-off); font-weight: 500; }
+    .data-mono td, .data-mono th { font-family: var(--mono); font-size: 12.5px; }
+
+    figure { margin: 22px 0; border: 1px solid var(--rule); padding: 18px 14px 12px; }
+    figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+    figcaption { font-size: 11px; letter-spacing: .04em; color: var(--faint); margin-top: 10px; padding: 0 4px; }
+
+    .ax { stroke: var(--mid); stroke-width: 1.1; fill: none; }
+    .grid { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .grid-min { stroke: var(--rule-lt); stroke-width: .8; fill: none; }
+    .tick { stroke: var(--mid); stroke-width: 1; fill: none; }
+    .lbl { fill: var(--dim); font-family: var(--sans); font-size: 11px; }
+    .lbl-ax { fill: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 500; }
+    .bar-f { fill: #e6e6e2; stroke: var(--ink); stroke-width: 1; }
+    .pt { fill: var(--black); stroke: #fff; stroke-width: 1.5; }
+    .pt-test { fill: var(--mid); stroke: #fff; stroke-width: 1.5; }
+    .fitline { stroke: var(--black); stroke-width: 1.8; fill: none; }
+    .zeroline { stroke: var(--mid); stroke-width: 1.2; fill: none; }
+    .dash { stroke: var(--dim); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .ring { fill: none; stroke: var(--dim); stroke-width: 1.4; stroke-dasharray: 4 4; }
+    .qpt, .mk-q { fill: var(--black); stroke: #fff; stroke-width: 1.5; }
+    .mk-go { fill: var(--black); stroke: #fff; stroke-width: 1.5; }
+    .mk-no { fill: #fff; stroke: var(--black); stroke-width: 1.8; }
+    .boxb { fill: var(--bg-off); stroke: var(--ink); stroke-width: 1.3; }
+    .whk { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+
+    .var { font-family: var(--serif); font-style: italic; }
+
+    /* vector arrow drawn in CSS: U+20D7 has no glyph in EB Garamond */
+    .vec { position: relative; display: inline-block; line-height: 1; }
+    .vec::before, .vec::after { content: ''; position: absolute; pointer-events: none; }
+    .vec::before {
+      left: .05em; right: .05em; top: .02em;
+      border-top: .05em solid currentColor;
+    }
+    .vec::after {
+      right: .04em; top: .02em; width: .2em; height: .2em;
+      border-top: .05em solid currentColor;
+      border-right: .05em solid currentColor;
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .formula {
+      font-family: var(--serif); font-size: 18px; margin: 16px 0;
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .frac { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .92em; }
+    .frac .num { border-bottom: 1px solid currentColor; padding: 0 .4em .12em; }
+    .frac .den { padding: .12em .4em 0; }
+    .radical { display: inline-flex; align-items: stretch; gap: 1px; }
+    .radical .sign { font-size: 1.5em; line-height: 1; align-self: center; }
+    .radical .rad-body { border-top: 1px solid currentColor; padding: 4px 4px 0; }
+
+    /* ── answer key ──────────────────────────────────── */
+    .keybox {
+      background: var(--bg-off); border: 1px solid var(--rule);
+      border-left: 2px solid var(--black); padding: 16px 20px; margin: 16px 0 0; font-size: 13.5px;
+    }
+    .keybox > :first-child { margin-top: 0; }
+    .keybox > :last-child { margin-bottom: 0; }
+    .keybox h4 {
+      font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--black); margin: 0 0 11px;
+    }
+    .keybox p { margin: 0 0 10px; }
+    .keybox ul { margin: 0 0 10px; padding-left: 20px; }
+    .keybox li { margin-bottom: 5px; }
+    .keybox b.ans { font-family: var(--mono); font-size: 12.5px; background: #fff; border: 1px solid var(--rule); padding: 1px 7px; white-space: nowrap; }
+    .keybox figure { background: #fff; margin: 14px 0; }
+    .keybox table { font-size: 12.5px; }
+    .keybox thead th { background: #fff; }
+    .keybox tbody td, .keybox tfoot td { background: #fff; }
+    .rubric { font-size: 12px; color: var(--mid); border-top: 1px dashed var(--rule); padding-top: 10px; margin-top: 12px; }
+    .miss { border-left: 2px solid var(--black); padding-left: 13px; margin: 12px 0; font-size: 13px; color: var(--mid); }
+    .miss b {
+      color: var(--black); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      display: block; margin-bottom: 3px; font-weight: 600;
+    }
+
+    /* ── facilitator ─────────────────────────────────── */
+    .facil { margin-top: 72px; border-top: 2px solid var(--black); padding-top: 18px; }
+    .facil h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; color: var(--black); margin: 6px 0 0; }
+    .facil h3 { font-family: var(--serif); font-weight: 400; color: var(--black); }
+
+    footer {
+      margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
+      font-size: 12px; color: var(--faint); line-height: 1.8;
+    }
+    footer a { color: var(--mid); }
+    .byline { font-family: var(--serif); font-size: 16px; margin-bottom: 8px; }
+    .byline a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .byline a:hover { border-bottom-color: var(--black); }
+
+    @media (max-width: 620px) {
+      .wrap { padding: 0 20px 72px; }
+      .bar-in { padding: 8px 20px; gap: 9px; }
+      .bar-id { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+    @media print {
+      .bar, .noprint { display: none !important; }
+      body { font-size: 11pt; }
+      .wrap { width: auto; padding: 0; }
+      .part-head { break-before: page; break-after: avoid; }
+      .q, figure, .keybox, table { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  
+    .q ol[type="i"] { padding-left: 26px; }
+    .facil .instr li { font-size: 14px; }
+  </style>
+</head>
+<body>
+<div class="bar noprint">
+  <div class="bar-in">
+    <a class="bar-home" href="index.html">&#8592; Dennis Pezan</a>
+    <div class="bar-id">MA103 &middot; TEE Practice &middot; 250 pts</div>
+    <nav class="bar-links"><a href="ma103-tee-reference.html">TEE Card</a><a href="ma103.html">WPR 1</a><a href="ma103-wpr2.html">WPR 2</a><a href="ma103-tutoring.html">All Resources</a></nav>
+    <button class="switch" id="keytog" type="button" aria-pressed="false"><span class="dot"></span>Answer key</button>
+    <button class="btn" id="pbtn" type="button">Print</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="exam-head">
+    <h1>TEE Practice Examination</h1>
+    <p class="sub">Descriptive, predictive and prescriptive modeling: the battalion S4 problem</p>
+
+    <div class="callout">
+      <p><b>This is unofficial review material</b> prepared by the course CIC for the TEE study sessions. It is <em>not</em> the TEE and is not drawn from any secured assessment. Coverage follows the published lesson objectives for <b>Lessons 1&ndash;60</b>. The question formats follow the graded WPRs 1&ndash;3 and Gates 1&ndash;5 after their release from academic security, and every number has been changed.</p>
+      <p><b>Where the weight is.</b> Blocks 1, 2 and the linear algebra mini block have each had a WPR. The prescriptive block has had one WPR, and <b>the network models after WPR 3 (max flow and shortest path) have had no graded event at all</b>. This practice exam gives Parts IV and V 140 of 250 points for that reason.</p>
+      <p><b>Equation sheet.</b> WPRs 1, 2 and 3 each attached an equation sheet. This practice assumes the TEE attaches the same three sheets; confirm that with your instructor. The <a href="ma103-tee-reference.html">TEE reference card</a> marks every formula that was on those sheets and everything that was <em>not</em>, which you must know cold.</p>
+    </div>
+
+    <dl class="meta">
+      <div><dt>Total points</dt><dd>250 + 10 bonus</dd></div>
+      <div><dt>Authorized</dt><dd>Calculator, equation sheet</dd></div>
+      <div><dt>Coverage</dt><dd>Lessons 1&ndash;60</dd></div>
+      <div><dt>Suggested time</dt><dd>2 hr 30 min</dd></div>
+    </dl>
+
+    <ol class="instr">
+      <li><b>Show your work.</b> When asked to verify something, show the arithmetic. On WPR 3, a corner point read off the graph with no system of equations earned 4 of 20 points.</li>
+      <li>Every interpretation is <b>in context, with units</b>: cases, pallets, minutes, dollars. "The optimal solution is (15, 15)" is not an interpretation.</li>
+      <li>Define decision variables with <b>units and what is being decided</b> (bought, shipped, assembled). Omitting units cost 2 of 10 points on WPR 3.</li>
+      <li>Write <b>max</b> or <b>min</b> as a directive, then <b>subject to</b>, then every constraint, then <b>non-negativity</b>. Each of those words is a rubric line.</li>
+      <li>If you could not get an earlier value, state your assumption and continue. Follow-on credit applies.</li>
+    </ol>
+
+    <div class="callout">
+      <p><b>Situation.</b> You are the assistant S4 (logistics officer) for a battalion preparing for a winter field exercise. Over the next three weeks the commander wants you to describe last year's readiness data, predict what this year's equipment will cost to maintain, and then decide what to buy and how to move it. Each part below is one task from that tasking.</p>
+    </div>
+  </header>
+
+  <!-- ═════════════════════════ PART I ═════════════════════════ -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Part I</b> <span>&middot;</span> <span>30 points</span> <span>&middot;</span> <span>Block 1</span></div>
+      <h2 class="part">Descriptive Modeling</h2>
+      <p class="scope">Lessons 1&ndash;7, 34. The three question types, standardizing, composite z-score models, and reading a correlation table.</p>
+    </div>
+
+    <div class="q" id="q1">
+      <div class="q-head"><span class="q-num">1.</span><div class="q-body"><b>Descriptive, predictive, or prescriptive?</b></div><span class="pts">6 pts</span></div>
+      <div class="q-body">
+        <p>Label each question. Then give one sentence explaining what makes (c) the type it is.</p>
+        <ol class="sub" type="a">
+          <li>What was the average number of sick-call visits per soldier during last year's exercise?</li>
+          <li>How much will a 9-year-old truck cost to maintain this year?</li>
+          <li>How many pallets of each drink should the battalion buy to meet requirements at the lowest cost?</li>
+        </ol>
+        <div class="write" style="--n:3"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <b class="ans">Descriptive</b> &nbsp; (b) <b class="ans">Predictive</b> &nbsp; (c) <b class="ans">Prescriptive</b></p>
+          <p>(c) is prescriptive because it asks <b>what to do</b>: it has decision variables (pallets of each drink), an objective (lowest cost) and constraints (requirements). Descriptive summarizes data you have; predictive estimates an unobserved outcome; prescriptive recommends a decision.</p>
+          <div class="rubric">1 pt per label, 3 pts for the justification. Full credit names the decision, the objective, or both.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q2">
+      <div class="q-head"><span class="q-num">2.</span><div class="q-body"><b>A composite readiness index.</b> <span class="flag">WPR 1 shape</span></div><span class="pts">14 pts</span></div>
+      <div class="q-body">
+        <p>The S1 builds a readiness index from three standardized variables: AFT score, marksmanship score, and sick-call visits. Higher AFT and marksmanship are better; more sick-call visits are worse. The model is</p>
+        <div class="formula"><span class="var">R</span> = <span class="var">z</span><sub>AFT</sub> + <span class="var">z</span><sub>Marks</sub> &minus; <span class="var">z</span><sub>Sick</sub></div>
+        <div class="tw"><table>
+          <caption>Four soldiers, z-scores</caption>
+          <thead><tr><th>Soldier</th><th>z<sub>AFT</sub></th><th>z<sub>Marks</sub></th><th>z<sub>Sick</sub></th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>1.4</td><td>0.6</td><td>1.1</td></tr>
+            <tr><td>B</td><td>0.8</td><td>1.2</td><td>&minus;0.7</td></tr>
+            <tr><td>C</td><td>1.9</td><td>1.0</td><td>0.4</td></tr>
+            <tr><td>D</td><td>&minus;0.3</td><td>1.5</td><td>&minus;1.2</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="sub" type="a">
+          <li>The coefficients are 1, 1 and &minus;1. What assumption does that make about the three variables? Is it reasonable?</li>
+          <li>Which soldier has the highest readiness index? Show the calculation that supports your answer.</li>
+          <li>Soldier E scored 512 on the AFT. The company mean is 468 and the standard deviation is 32. Compute E's AFT z-score and interpret it in context.</li>
+        </ol>
+        <div class="write" style="--n:7"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) Because all three variables are z-scores, equal-size coefficients mean the model treats them as <b>equally important</b>: one standard deviation of AFT counts the same as one standard deviation of marksmanship or of sick call. The <b>negative</b> coefficient says sick-call visits push readiness the opposite way. Reasonable or not is your call, but it must be argued (for example, a commander may care more about fitness than about a single sick-call visit).</p>
+          <p>(b) <span class="var">R</span><sub>A</sub> = 1.4 + 0.6 &minus; 1.1 = 0.9; &nbsp; <span class="var">R</span><sub>B</sub> = 0.8 + 1.2 &minus; (&minus;0.7) = <b class="ans">2.7</b>; &nbsp; <span class="var">R</span><sub>C</sub> = 1.9 + 1.0 &minus; 0.4 = 2.5; &nbsp; <span class="var">R</span><sub>D</sub> = &minus;0.3 + 1.5 + 1.2 = 2.4. <b>Soldier B.</b></p>
+          <p>(c) <span class="var">z</span> = (512 &minus; 468) &divide; 32 = 44 &divide; 32 = <b class="ans">1.38</b>. Soldier E's AFT score is 1.38 standard deviations <b>above</b> the company mean AFT score.</p>
+          <div class="miss"><b>Lost points on WPR 1</b>Saying the variables are "equally important" without addressing the negative coefficient earned 4 of 5. Name both ideas.</div>
+          <div class="rubric">(a) 5 pts: equal weight (3) plus the negative sign (2). (b) 4 pts: answer with supporting arithmetic; subtracting a negative is the trap for B and D. (c) 5 pts: 3 for the calculation, 2 for "standard deviations above the mean" in context.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q3">
+      <div class="q-head"><span class="q-num">3.</span><div class="q-body"><b>Reading a correlation table.</b> <span class="flag">WPR 1 shape</span></div><span class="pts">10 pts</span></div>
+      <div class="q-body">
+        <p>The S3 wants to predict each soldier's land navigation score. Excel returns these correlations with land nav score:</p>
+        <div class="tw"><table>
+          <thead><tr><th>Variable</th><th>Correlation with land nav score</th></tr></thead>
+          <tbody>
+            <tr><td>12-mile ruck time (min)</td><td>&minus;0.81</td></tr>
+            <tr><td>Map study hours</td><td>0.74</td></tr>
+            <tr><td>GPA</td><td>0.33</td></tr>
+            <tr><td>Hours of sleep, night prior</td><td>0.12</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="sub" type="a">
+          <li>Based on the table alone, which variable appears to be the strongest single linear predictor of land nav score? Explain.</li>
+          <li>A platoon leader concludes: "If soldiers cut their ruck time, their land nav scores will go up." Do you agree?</li>
+          <li>Start with a dataset where <span class="var">X</span> and <span class="var">Y</span> have a perfect negative linear relationship. You add many randomly scattered points. Describe how the correlation coefficient changes.</li>
+        </ol>
+        <div class="write" style="--n:6"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <b class="ans">Ruck time</b>. Strength is judged by the <b>magnitude</b> (absolute value) of <span class="var">r</span>: |&minus;0.81| = 0.81 is the closest to 1. The sign gives only the direction: faster (lower) ruck times go with higher land nav scores.</p>
+          <p>(b) <b>No.</b> Correlation measures linear association, not causation. Fitter soldiers may both ruck faster and navigate better because of a third factor (overall training, experience). Nothing in this table shows that changing ruck time would change land nav score.</p>
+          <p>(c) <span class="var">r</span> starts at &minus;1. Random scatter weakens the linear relationship, so <span class="var">r</span> moves <b>toward 0</b>: its magnitude decreases. It does not become "more negative" and it cannot go below &minus;1.</p>
+          <div class="miss"><b>The trap</b>Picking map study hours (0.74) because it is the largest <em>positive</em> number. WPR 1 docked 2 points for "largest" without the word magnitude or absolute value.</div>
+          <div class="rubric">(a) 4 pts, must mention magnitude/absolute value. (b) 4 pts, must name correlation vs causation. (c) 2 pts, "decreases in magnitude, toward 0."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ PART II ═════════════════════════ -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Part II</b> <span>&middot;</span> <span>36 points</span> <span>&middot;</span> <span>Block 2</span></div>
+      <h2 class="part">Predictive Modeling</h2>
+      <p class="scope">Lessons 8&ndash;21. Slope, intercept, extrapolation, residuals and MAE, overfitting, and KNN.</p>
+    </div>
+
+    <div class="q" id="q4">
+      <div class="q-head"><span class="q-num">4.</span><div class="q-body"><b>Maintenance cost regression.</b> <span class="flag">Lost points on WPR 1</span></div><span class="pts">16 pts</span></div>
+      <div class="q-body">
+        <p>Using a training set of 48 battalion trucks aged <b>2 to 14 years</b>, you fit annual maintenance cost (<span class="var">y</span>, dollars) against truck age (<span class="var">x</span>, years):</p>
+        <div class="formula"><span class="var">&ycirc;</span> = 1,150 + 420<span class="var">x</span> &nbsp;&nbsp;&nbsp; <span class="var">R</span><sup>2</sup> = 0.81</div>
+        <ol class="sub" type="a">
+          <li>Interpret the slope in context.</li>
+          <li>Interpret the intercept in context. Is it meaningful here?</li>
+          <li>The motor sergeant asks you to use the model for a 25-year-old wrecker. Should you? Explain.</li>
+          <li>A 6-year-old truck actually cost $4,000. Compute its residual and say what the sign means.</li>
+          <li>Three test-set trucks: age 4 cost $2,600; age 9 cost $5,200; age 12 cost $6,000. Compute the test MAE.</li>
+        </ol>
+        <div class="write" style="--n:9"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) For each additional year of truck age, the model predicts annual maintenance cost increases by <b class="ans">$420</b>, on average.</p>
+          <p>(b) The intercept, <b class="ans">$1,150</b>, is the predicted annual maintenance cost of a truck that is <b>0 years old</b> (brand new). It is <b>not reliable</b>: the model was trained only on trucks aged 2 to 14, so age 0 is outside the data and using it is extrapolation. A new truck may be under warranty and cost far less.</p>
+          <p>(c) <b>No.</b> Age 25 is far outside the 2&ndash;14 training range. That is <b>extrapolation</b>: the linear relationship was only estimated on 2 to 14 year-old trucks, and the true relationship may be nonlinear beyond it (for example, costs climb sharply as parts become scarce).</p>
+          <p>(d) <span class="var">&ycirc;</span> = 1,150 + 420(6) = $3,670. Residual = actual &minus; predicted = 4,000 &minus; 3,670 = <b class="ans">$330</b>. Positive: the model <b>underpredicted</b> this truck's cost by $330.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Age</th><th>Actual</th><th>Predicted</th><th>Residual</th><th>|Residual|</th></tr></thead>
+            <tbody>
+              <tr><td>4</td><td>2,600</td><td>2,830</td><td>&minus;230</td><td>230</td></tr>
+              <tr><td>9</td><td>5,200</td><td>4,930</td><td>270</td><td>270</td></tr>
+              <tr><td>12</td><td>6,000</td><td>6,190</td><td>&minus;190</td><td>190</td></tr>
+            </tbody>
+          </table></div>
+          <p>(e) MAE = (230 + 270 + 190) &divide; 3 = <b class="ans">$230</b>. On new trucks the model's predictions miss by $230 on average.</p>
+          <div class="miss"><b>Lost points on WPR 1</b>The intercept question cost the most: 5 of 10. Full credit needs three things: the value with units, "predicted cost when age = 0," and a judgment on whether that is meaningful, justified by the training range.</div>
+          <div class="rubric">(a) 4 &middot; (b) 4 &middot; (c) 3, must say "extrapolation" and reference the training data range &middot; (d) 2 &middot; (e) 3. Averaging the signed residuals (which gives &minus;150/3 = &minus;50) instead of the absolute values earns 1 of 3.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q5">
+      <div class="q-head"><span class="q-num">5.</span><div class="q-body"><b>Linear or polynomial?</b> <span class="flag">WPR 1 shape</span></div><span class="pts">11 pts</span></div>
+      <div class="q-body">
+        <p>Using the same train/test split you fit a linear model and a degree-4 polynomial. The MAEs below are over the <b>full</b> training and test sets.</p>
+        <div class="tw"><table>
+          <thead><tr><th></th><th>Linear</th><th>Polynomial</th></tr></thead>
+          <tbody>
+            <tr><td>Training <span class="var">R</span><sup>2</sup></td><td>0.81</td><td>0.95</td></tr>
+            <tr><td>Training MAE</td><td>$310</td><td>$140</td></tr>
+            <tr><td>Test MAE</td><td>$335</td><td>$720</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="sub" type="a">
+          <li>Based <b>only</b> on training <span class="var">R</span><sup>2</sup>, which model would you pick? Interpret that model's <span class="var">R</span><sup>2</sup> in context.</li>
+          <li>Which model appears to be overfitting? Justify with the table.</li>
+          <li>Which model do you recommend to predict next year's costs? Justify.</li>
+        </ol>
+        <div class="write" style="--n:6"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <b>Polynomial.</b> 95% of the variation in annual maintenance cost in the training data is explained by the polynomial model's use of truck age.</p>
+          <p>(b) <b>The polynomial.</b> Its training MAE ($140) is low, but its test MAE jumps to $720, over five times larger. It fit the noise in the training trucks and does not generalize to trucks it has not seen.</p>
+          <p>(c) <b>Linear.</b> Its test MAE ($335) is the lower of the two, and it is close to its training MAE ($310), so its performance on new trucks is consistent with how it was built. Test error is the honest measure of how a model will do on next year's trucks.</p>
+          <div class="rubric">(a) 4: model choice plus <span class="var">R</span><sup>2</sup> as "variation in <em>y</em> explained by the <em>model</em> using <em>x</em>." Flipping x and y costs 2. (b) 4: names overfitting and compares training to test. (c) 3: must cite test MAE <em>and</em> consistency with training MAE.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q6">
+      <div class="q-head"><span class="q-num">6.</span><div class="q-body"><b>Will this truck be deadlined?</b> <span class="flag">KNN</span></div><span class="pts">9 pts</span></div>
+      <div class="q-body">
+        <p>A KNN classifier predicts whether a truck will be deadlined (Yes/No) this exercise using two features: miles driven last year and age. The features were standardized using the training set. Distances from a new truck to six training trucks:</p>
+        <div class="tw"><table>
+          <thead><tr><th>Truck</th><th>Distance to new truck</th><th>Deadlined?</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>1.9</td><td>No</td></tr>
+            <tr><td>B</td><td>0.4</td><td>Yes</td></tr>
+            <tr><td>C</td><td>1.1</td><td>No</td></tr>
+            <tr><td>D</td><td>0.7</td><td>Yes</td></tr>
+            <tr><td>E</td><td>2.3</td><td>Yes</td></tr>
+            <tr><td>F</td><td>0.9</td><td>No</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="sub" type="a">
+          <li>The new truck's standardized features are (0.30, &minus;0.50) and truck D's are (&minus;0.12, 0.06). Verify the distance of 0.7.</li>
+          <li>Predict the class with <span class="var">k</span> = 3.</li>
+          <li>Predict the class with <span class="var">k</span> = 5.</li>
+          <li>A cadet says a smaller <span class="var">k</span> is always better. Is that true?</li>
+          <li>Why were the features standardized before computing distances?</li>
+        </ol>
+        <div class="write" style="--n:7"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <span class="var">d</span> = &radic;[(0.30 &minus; (&minus;0.12))<sup>2</sup> + (&minus;0.50 &minus; 0.06)<sup>2</sup>] = &radic;(0.42<sup>2</sup> + 0.56<sup>2</sup>) = &radic;(0.1764 + 0.3136) = &radic;0.49 = <b class="ans">0.7</b> &#10003;</p>
+          <p>(b) Three nearest: B (0.4, Yes), D (0.7, Yes), F (0.9, No). Vote 2&ndash;1: <b class="ans">Yes</b>, deadlined.</p>
+          <p>(c) Add C (1.1, No) and A (1.9, No). Vote 2 Yes&ndash;3 No: <b class="ans">No</b>. The prediction <b>flipped</b> with <span class="var">k</span>: this is the sensitivity to <span class="var">k</span> the course asks you to evaluate.</p>
+          <p>(d) <b>No.</b> With <span class="var">k</span> = 1 the prediction rides on a single neighbor and follows noise in the training data. Choose <span class="var">k</span> using the training data (start near &radic;<span class="var">n</span>, odd) and judge it on the test set.</p>
+          <p>(e) Miles (thousands) and age (years) are on very different scales. Unstandardized, the miles feature would dominate the distance and age would barely count. Standardizing puts both features on a comparable scale.</p>
+          <div class="miss"><b>Lost points on WPR 1</b>Standardization answers that said "different units" without saying <em>why it matters for distance</em> (one feature dominates) earned 8 of 10.</div>
+          <div class="rubric">(a) 2 &middot; (b) 2 &middot; (c) 1 &middot; (d) 2 &middot; (e) 2.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ PART III ═════════════════════════ -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Part III</b> <span>&middot;</span> <span>44 points</span> <span>&middot;</span> <span>Mini block</span></div>
+      <h2 class="part">Modeling with Linear Algebra</h2>
+      <p class="scope">Lessons 23&ndash;32. Systems in matrix-vector form, the inverse method, row reduction, cosine similarity, basis vectors, and weighted scores.</p>
+    </div>
+
+    <div class="q" id="q7">
+      <div class="q-head"><span class="q-num">7.</span><div class="q-body"><b>Sling-load weights.</b> <span class="flag">WPR 2 shape</span></div><span class="pts">22 pts</span></div>
+      <div class="q-body">
+        <p>Two sling loads were weighed before the exercise. <b>Load 1:</b> 2 water crates and 5 MRE cases, total 190 lb. <b>Load 2:</b> 3 water crates and 4 MRE cases, total 180 lb. You need the weight of one water crate and one MRE case.</p>
+        <ol class="sub" type="a">
+          <li>Define variables, with units.</li>
+          <li>Write the system of equations.</li>
+          <li>Write it in matrix-vector form <span class="var">A</span><span class="var vec">x</span> = <span class="var vec">b</span>.</li>
+          <li>Solve using the matrix-inverse method. Show the determinant and the inverse.</li>
+          <li>Interpret the solution in context.</li>
+          <li>A final load already holds 6 water crates and the aircraft hook limit is 475 lb. What is the maximum number of whole MRE cases you can add?</li>
+        </ol>
+        <div class="write" style="--n:10"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <span class="var">w</span> = weight of one water crate (lb); <span class="var">m</span> = weight of one MRE case (lb).</p>
+          <p>(b) 2<span class="var">w</span> + 5<span class="var">m</span> = 190 &nbsp;&nbsp; 3<span class="var">w</span> + 4<span class="var">m</span> = 180</p>
+          <p>(c) <span class="var">A</span> = [[2, 5], [3, 4]], &nbsp; <span class="var vec">x</span> = [<span class="var">w</span>, <span class="var">m</span>]<sup>T</sup>, &nbsp; <span class="var vec">b</span> = [190, 180]<sup>T</sup>.</p>
+          <p>(d) det(<span class="var">A</span>) = (2)(4) &minus; (5)(3) = 8 &minus; 15 = <b class="ans">&minus;7</b> &ne; 0, so <span class="var">A</span> is invertible and the solution is unique.</p>
+          <p><span class="var">A</span><sup>&minus;1</sup> = <span class="frac"><span class="num">1</span><span class="den">&minus;7</span></span> [[4, &minus;5], [&minus;3, 2]] = [[&minus;4/7, 5/7], [3/7, &minus;2/7]]</p>
+          <p><span class="var vec">x</span> = <span class="var">A</span><sup>&minus;1</sup><span class="var vec">b</span>: &nbsp; <span class="var">w</span> = (&minus;4/7)(190) + (5/7)(180) = (&minus;760 + 900)/7 = <b class="ans">20</b>; &nbsp; <span class="var">m</span> = (3/7)(190) + (&minus;2/7)(180) = (570 &minus; 360)/7 = <b class="ans">30</b>.</p>
+          <p>(e) One water crate weighs 20 lb and one MRE case weighs 30 lb. Check Load 1: 2(20) + 5(30) = 190 &#10003;.</p>
+          <p>(f) 6 crates = 120 lb, leaving 475 &minus; 120 = 355 lb. 355 &divide; 30 = 11.83, so <b class="ans">11 MRE cases</b>. Round <b>down</b>: 12 cases would put the load at 480 lb, over the limit.</p>
+          <div class="miss"><b>Lost points on WPR 2</b>Units on the variable definitions (1 of 5). On the estimate, stopping at the decimal or rounding up loses credit. The answer is a whole number of cases that is actually safe.</div>
+          <div class="rubric">(a) 2 &middot; (b) 3 &middot; (c) 2 &middot; (d) 10: determinant 3, inverse 3, product 4 &middot; (e) 2 &middot; (f) 3.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q8">
+      <div class="q-head"><span class="q-num">8.</span><div class="q-body"><b>Soldier profile vectors.</b> <span class="flag">WPR 2 shape</span></div><span class="pts">16 pts</span></div>
+      <div class="q-body">
+        <p>Each soldier is a vector of three ratings (0&ndash;5): [Marksmanship, Fitness, Land nav].</p>
+        <div class="formula" style="font-size:19px">
+          <span class="var vec">u</span> = [2, 1, 2] &nbsp;&nbsp; <span class="var vec">v</span> = [1, 2, 2] &nbsp;&nbsp; <span class="var vec">w</span> = [0, 4, 3] &nbsp;&nbsp; <span class="var vec">y</span> = [6, 3, 6]
+        </div>
+        <ol class="sub" type="a">
+          <li>Compute the cosine similarity between <span class="var vec">u</span> and <span class="var vec">v</span>, and between <span class="var vec">u</span> and <span class="var vec">w</span>.</li>
+          <li>Which soldier is most similar to <span class="var vec">u</span>? What does that mean in context?</li>
+          <li>Write <span class="var vec">s</span> = [3, 5, 1] as a linear combination of the standard basis vectors. What profile does <span class="var">&jcirc;</span> represent?</li>
+          <li><b>Without computing</b>, what is the cosine similarity between <span class="var vec">u</span> and <span class="var vec">y</span>? Why?</li>
+          <li>The commander weights the ratings with <span class="var vec">p</span> = [0.5, 0.3, 0.2]. For <span class="var">X</span> below (rows are soldiers 1&ndash;3), compute the score vector <span class="var vec">s</span> = <span class="var">X</span><span class="var vec">p</span>, give its dimensions, and say which soldier ranks first.</li>
+        </ol>
+        <div class="formula"><span class="var">X</span> = [[4, 2, 5], [3, 5, 1], [5, 3, 3]]</div>
+        <div class="write" style="--n:8"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) |<span class="var vec">u</span>| = &radic;9 = 3, &nbsp;|<span class="var vec">v</span>| = &radic;9 = 3, &nbsp;|<span class="var vec">w</span>| = &radic;25 = 5.</p>
+          <p>cos(<span class="var vec">u</span>, <span class="var vec">v</span>) = (2 + 2 + 4) &divide; (3 &middot; 3) = 8/9 = <b class="ans">0.8889</b>; &nbsp; cos(<span class="var vec">u</span>, <span class="var vec">w</span>) = (0 + 4 + 6) &divide; (3 &middot; 5) = 10/15 = <b class="ans">0.6667</b>.</p>
+          <p>(b) <b><span class="var vec">v</span></b>. Its cosine is closer to 1, so its ratings point in nearly the same direction as <span class="var vec">u</span>: the two soldiers have a similar balance of strengths, even if their overall levels differ.</p>
+          <p>(c) <span class="var vec">s</span> = <b class="ans">3<span class="var">&icirc;</span> + 5<span class="var">&jcirc;</span> + 1<span class="var">k&#770;</span></b>. <span class="var">&jcirc;</span> = [0, 1, 0]: a soldier with a fitness rating of 1 and zero in marksmanship and land nav. It is the fitness direction alone.</p>
+          <p>(d) <b class="ans">1</b>. <span class="var vec">y</span> = 3<span class="var vec">u</span>: same direction, three times the magnitude. Parallel vectors (angle 0&deg;) have cosine similarity exactly 1.</p>
+          <p>(e) 3&times;3 times 3&times;1 gives <b>3&times;1</b>. Row 1: 4(0.5) + 2(0.3) + 5(0.2) = 2 + 0.6 + 1.0 = 3.6. Row 2: 1.5 + 1.5 + 0.2 = 3.2. Row 3: 2.5 + 0.9 + 0.6 = 4.0. <span class="var vec">s</span> = <b class="ans">[3.6, 3.2, 4.0]</b>. Soldier 3 ranks first. Each entry is one soldier's weighted score: three dot products done at once.</p>
+          <div class="miss"><b>Lost points on WPR 2</b>Basis vectors without hats or a coefficient; describing <span class="var">&jcirc;</span> without saying the other components are 0; and "high similarity" without the course language (same direction, scalar multiple, angle 0).</div>
+          <div class="rubric">(a) 5 &middot; (b) 2 &middot; (c) 3 &middot; (d) 2 &middot; (e) 4.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q9">
+      <div class="q-head"><span class="q-num">9.</span><div class="q-body"><b>Row reduction.</b> <span class="flag">Lost points on Gate 3</span></div><span class="pts">6 pts</span></div>
+      <div class="q-body">
+        <p>(a) Solve by row reduction on the augmented matrix. Name each row operation.</p>
+        <div class="formula"><span class="var">x</span> + 2<span class="var">y</span> = 8 &nbsp;&nbsp;&nbsp; 3<span class="var">x</span> + 4<span class="var">y</span> = 18</div>
+        <p>(b) A different system reduces to each form below. State the solution type of each.</p>
+        <div class="formula">(i) [[1, 3 | 4], [0, 0 | 5]] &nbsp;&nbsp;&nbsp; (ii) [[1, 3 | 4], [0, 0 | 0]]</div>
+        <div class="write" style="--n:5"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) [[1, 2 | 8], [3, 4 | 18]] &rarr; R<sub>2</sub> &minus; 3R<sub>1</sub> &rarr; [[1, 2 | 8], [0, &minus;2 | &minus;6]] &rarr; &minus;&frac12;R<sub>2</sub> &rarr; [[1, 2 | 8], [0, 1 | 3]] &rarr; R<sub>1</sub> &minus; 2R<sub>2</sub> &rarr; [[1, 0 | 2], [0, 1 | 3]]. <b class="ans">x = 2, y = 3</b>. Check: 3(2) + 4(3) = 18 &#10003;.</p>
+          <p>(b)(i) The last row says 0 = 5: <b class="ans">no solution</b> (inconsistent). (ii) The last row says 0 = 0, leaving one equation in two unknowns: <b class="ans">infinitely many solutions</b>.</p>
+          <div class="rubric">(a) 4: correct operations and answer; any valid echelon form is fine. (b) 2.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ PART IV ═════════════════════════ -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Part IV</b> <span>&middot;</span> <span>86 points</span> <span>&middot;</span> <span>Block 3</span></div>
+      <h2 class="part">Linear Programming</h2>
+      <p class="scope">Lessons 34&ndash;52. Formulation, the four assumptions, feasible regions, corner points, level curves, binding constraints, ranges of optimality, shadow prices, robust optimization, and data-driven parameters.</p>
+    </div>
+
+    <div class="q" id="q10">
+      <div class="q-head"><span class="q-num">10.</span><div class="q-body"><b>Formulate the kit-assembly LP.</b> <span class="flag">WPR 3 shape</span></div><span class="pts">20 pts</span></div>
+      <div class="q-body">
+        <p>The S4 shop assembles two kit types before the exercise: <b>cold-weather kits</b> and <b>first-aid kits</b>. Partial kits are allowed for planning. Each cold-weather kit adds 15 readiness points and each first-aid kit adds 10. A cold-weather kit takes 3 minutes of packing time and 2 cubic feet of storage; a first-aid kit takes 2 minutes and 4 cubic feet. The shop has 120 minutes of packing time and 160 cubic feet of storage. The battalion surgeon requires <b>at least 10</b> first-aid kits, and the commander wants <b>at least as many</b> cold-weather kits as first-aid kits. Formulate (do not solve) an LP that maximizes readiness points.</p>
+        <ol class="sub" type="a">
+          <li>Define the decision variables.</li>
+          <li>Write the complete formulation.</li>
+        </ol>
+        <div class="write" style="--n:9"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <span class="var">x</span><sub>1</sub> = number of cold-weather kits assembled (kits); <span class="var">x</span><sub>2</sub> = number of first-aid kits assembled (kits).</p>
+          <p>(b) <b>max</b> &nbsp;<span class="var">Z</span> = 15<span class="var">x</span><sub>1</sub> + 10<span class="var">x</span><sub>2</sub> &nbsp;&nbsp;(readiness points)</p>
+          <p><b>subject to</b></p>
+          <ul>
+            <li>3<span class="var">x</span><sub>1</sub> + 2<span class="var">x</span><sub>2</sub> &le; 120 &nbsp;(packing minutes)</li>
+            <li>2<span class="var">x</span><sub>1</sub> + 4<span class="var">x</span><sub>2</sub> &le; 160 &nbsp;(storage, ft&sup3;)</li>
+            <li><span class="var">x</span><sub>2</sub> &ge; 10 &nbsp;(surgeon's minimum)</li>
+            <li><span class="var">x</span><sub>1</sub> &minus; <span class="var">x</span><sub>2</sub> &ge; 0 &nbsp;(at least as many cold-weather as first-aid; same as <span class="var">x</span><sub>1</sub> &ge; <span class="var">x</span><sub>2</sub>)</li>
+            <li><span class="var">x</span><sub>1</sub>, <span class="var">x</span><sub>2</sub> &ge; 0 &nbsp;(non-negativity)</li>
+          </ul>
+          <p>(For reference only: the optimum is 24 of each kit for 600 points.)</p>
+          <div class="miss"><b>The new trap</b>"At least as many cold-weather as first-aid" is a <b>ratio constraint</b> with variables on both sides. Write it as <span class="var">x</span><sub>1</sub> &ge; <span class="var">x</span><sub>2</sub>, then move everything left: <span class="var">x</span><sub>1</sub> &minus; <span class="var">x</span><sub>2</sub> &ge; 0. Writing <span class="var">x</span><sub>1</sub> &ge; 10 is the common wrong answer.</div>
+          <div class="rubric">Mirrors WPR 3. (a) 4 pts; 2 off for no units, more for an extra variable such as "profit" or "storage." Objective 4 pts; writing "max =" or "Z<sub>max</sub>" costs 1. Constraints 12 pts; omitting "subject to" costs 1, omitting non-negativity costs 2, a missing constraint or a backward inequality is a significant error.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q11">
+      <div class="q-head"><span class="q-num">11.</span><div class="q-body"><b>The hydration buy.</b> <span class="flag">WPR 3 shape</span></div><span class="pts">44 pts</span></div>
+      <div class="q-body">
+        <p>Use this scenario for (a)&ndash;(h). The battalion must buy pallets of bottled water and sports drink for the exercise while <b>minimizing purchasing cost</b>. A water pallet costs $200 and a sports-drink pallet costs $350. There must be at least 30 pallets in total to stock every distribution point. Each water pallet provides 1 unit of electrolytes and each sports-drink pallet provides 3; the surgeon requires at least 60 units. Each water pallet takes 2 units of truck space and each sports-drink pallet takes 1; there are 80 units of truck space.</p>
+        <p>Let <span class="var">x</span><sub>1</sub> = number of water pallets bought and <span class="var">x</span><sub>2</sub> = number of sports-drink pallets bought.</p>
+        <div class="formula" style="flex-direction:column;align-items:flex-start;gap:2px;max-width:420px;margin:16px auto">
+          <span><b>min</b> &nbsp;<span class="var">C</span> = 200<span class="var">x</span><sub>1</sub> + 350<span class="var">x</span><sub>2</sub></span>
+          <span><b>subject to</b> &nbsp; <span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> &ge; 30 &nbsp;(total pallets)</span>
+          <span style="padding-left:92px"><span class="var">x</span><sub>1</sub> + 3<span class="var">x</span><sub>2</sub> &ge; 60 &nbsp;(electrolytes)</span>
+          <span style="padding-left:92px">2<span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> &le; 80 &nbsp;(truck space)</span>
+          <span style="padding-left:92px"><span class="var">x</span><sub>1</sub>, <span class="var">x</span><sub>2</sub> &ge; 0</span>
+        </div>
+        <figure>
+          <svg viewBox="0 0 620 510" role="img" aria-label="Feasible region for the hydration purchase LP">
+<line class="grid-min" x1="70.0" y1="450.0" x2="70.0" y2="40.0"/>
+<text class="lbl" x="70.0" y="467.0" text-anchor="middle">0</text>
+<line class="grid-min" x1="153.3" y1="450.0" x2="153.3" y2="40.0"/>
+<text class="lbl" x="153.3" y="467.0" text-anchor="middle">10</text>
+<line class="grid-min" x1="236.7" y1="450.0" x2="236.7" y2="40.0"/>
+<text class="lbl" x="236.7" y="467.0" text-anchor="middle">20</text>
+<line class="grid-min" x1="320.0" y1="450.0" x2="320.0" y2="40.0"/>
+<text class="lbl" x="320.0" y="467.0" text-anchor="middle">30</text>
+<line class="grid-min" x1="403.3" y1="450.0" x2="403.3" y2="40.0"/>
+<text class="lbl" x="403.3" y="467.0" text-anchor="middle">40</text>
+<line class="grid-min" x1="486.7" y1="450.0" x2="486.7" y2="40.0"/>
+<text class="lbl" x="486.7" y="467.0" text-anchor="middle">50</text>
+<line class="grid-min" x1="570.0" y1="450.0" x2="570.0" y2="40.0"/>
+<text class="lbl" x="570.0" y="467.0" text-anchor="middle">60</text>
+<line class="grid-min" x1="70.0" y1="450.0" x2="570.0" y2="450.0"/>
+<text class="lbl" x="62.0" y="454.0" text-anchor="end">0</text>
+<line class="grid-min" x1="70.0" y1="401.8" x2="570.0" y2="401.8"/>
+<text class="lbl" x="62.0" y="405.8" text-anchor="end">10</text>
+<line class="grid-min" x1="70.0" y1="353.5" x2="570.0" y2="353.5"/>
+<text class="lbl" x="62.0" y="357.5" text-anchor="end">20</text>
+<line class="grid-min" x1="70.0" y1="305.3" x2="570.0" y2="305.3"/>
+<text class="lbl" x="62.0" y="309.3" text-anchor="end">30</text>
+<line class="grid-min" x1="70.0" y1="257.1" x2="570.0" y2="257.1"/>
+<text class="lbl" x="62.0" y="261.1" text-anchor="end">40</text>
+<line class="grid-min" x1="70.0" y1="208.8" x2="570.0" y2="208.8"/>
+<text class="lbl" x="62.0" y="212.8" text-anchor="end">50</text>
+<line class="grid-min" x1="70.0" y1="160.6" x2="570.0" y2="160.6"/>
+<text class="lbl" x="62.0" y="164.6" text-anchor="end">60</text>
+<line class="grid-min" x1="70.0" y1="112.4" x2="570.0" y2="112.4"/>
+<text class="lbl" x="62.0" y="116.4" text-anchor="end">70</text>
+<line class="grid-min" x1="70.0" y1="64.1" x2="570.0" y2="64.1"/>
+<text class="lbl" x="62.0" y="68.1" text-anchor="end">80</text>
+<polygon points="70.0,305.3 195.0,377.6 370.0,411.4 70.0,64.1" fill="#e9e9e5" stroke="none"/>
+<line class="fitline" x1="70.0" y1="305.3" x2="320.0" y2="450.0"/>
+<text transform="translate(270.0 421.1) rotate(30.1) translate(0 -7)" text-anchor="middle" style="font-family:var(--serif);font-style:italic;font-size:13px;fill:var(--ink)">x₁ + x₂ ≥ 30</text>
+<line class="fitline" x1="70.0" y1="353.5" x2="570.0" y2="450.0"/>
+<text transform="translate(486.7 433.9) rotate(10.9) translate(0 -7)" text-anchor="middle" style="font-family:var(--serif);font-style:italic;font-size:13px;fill:var(--ink)">x₁ + 3x₂ ≥ 60</text>
+<line class="fitline" x1="70.0" y1="64.1" x2="403.3" y2="450.0"/>
+<text transform="translate(253.3 276.4) rotate(49.2) translate(0 -7)" text-anchor="middle" style="font-family:var(--serif);font-style:italic;font-size:13px;fill:var(--ink)">2x₁ + x₂ ≤ 80</text>
+<circle class="pt" cx="70.0" cy="305.3" r="5"/>
+<text class="lbl" x="80.0" y="309.3" style="fill:var(--ink);font-weight:500">(0, 30)</text>
+<circle class="pt" cx="195.0" cy="377.6" r="5"/>
+<text class="lbl" x="129.0" y="401.6" style="fill:var(--ink);font-weight:500">(15, 15)</text>
+<circle class="pt" cx="70.0" cy="64.1" r="5"/>
+<text class="lbl" x="80.0" y="68.1" style="fill:var(--ink);font-weight:500">(0, 80)</text>
+<circle class="pt" cx="370.0" cy="411.4" r="5"/>
+<text class="lbl" x="380.0" y="403.4" style="fill:var(--ink);font-weight:500">?</text>
+<line class="ax" x1="70.0" y1="450.0" x2="570.0" y2="450.0"/>
+<line class="ax" x1="70.0" y1="450.0" x2="70.0" y2="40.0"/>
+<text class="lbl-ax" x="320.0" y="490" text-anchor="middle">Water pallets (x₁)</text>
+<text class="lbl-ax" transform="translate(22 245.0) rotate(-90)" text-anchor="middle">Sports-drink pallets (x₂)</text>
+</svg>
+          <figcaption>Feasible region shaded. Three corner points are labeled; the fourth is marked &ldquo;?&rdquo;.</figcaption>
+        </figure>
+
+        <ol class="sub" type="a">
+          <li><b>(3 pts)</b> In no more than two sentences, what does the shaded feasible region represent in context?</li>
+          <li><b>(10 pts)</b> Find the missing corner point by solving a system of equations, and complete the table.
+            <div class="tw"><table style="max-width:420px">
+              <thead><tr><th>Corner point (<span class="var">x</span><sub>1</sub>, <span class="var">x</span><sub>2</sub>)</th><th>Cost <span class="var">C</span></th></tr></thead>
+              <tbody>
+                <tr><td>(0, 30)</td><td>$10,500</td></tr>
+                <tr><td>(15, 15)</td><td>$8,250</td></tr>
+                <tr><td>(0, 80)</td><td>$28,000</td></tr>
+                <tr><td class="fill"></td><td class="fill"></td></tr>
+              </tbody>
+            </table></div>
+          </li>
+          <li><b>(5 pts)</b> State the optimal solution and interpret it in context, including the objective value.</li>
+          <li><b>(5 pts)</b> Sketch the level curves <span class="var">C</span> = 7,000 and <span class="var">C</span> = 10,500 on the graph. In no more than three sentences, explain how level curves locate the optimal solution of this <em>minimization</em>.</li>
+          <li><b>(6 pts)</b> Circle the binding constraint: &nbsp; <span style="border:1px solid var(--rule);border-radius:30px;padding:2px 14px"><span class="var">x</span><sub>1</sub> + 3<span class="var">x</span><sub>2</sub> &ge; 60</span> &nbsp;OR&nbsp; <span style="border:1px solid var(--rule);border-radius:30px;padding:2px 14px">2<span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> &le; 80</span>. Then interpret what it means for that constraint to be binding, in context. No calculation necessary.</li>
+          <li><b>(6 pts)</b> What is the range of cost per <b>sports-drink</b> pallet, in dollars, over which the current optimal solution remains optimal?</li>
+          <li><b>(5 pts)</b> Solver reports a shadow price of <b>$75</b> on the electrolyte constraint and <b>$0</b> on truck space. Interpret the $75 in one or two sentences. Then explain why truck space has a shadow price of zero.</li>
+          <li><b>(4 pts)</b> Match each situation to the LP assumption it violates: proportionality, additivity, divisibility, certainty.
+            <ol type="i" style="margin-top:8px">
+              <li>The supplier cuts the price per pallet after the 20th pallet.</li>
+              <li>Pallets can only be bought whole, and the answer is not a whole number.</li>
+              <li>Weekend demand depends on the weather and cannot be predicted.</li>
+              <li>Soldiers who get sports drink drink less water, so the electrolytes from the two products do not simply add.</li>
+            </ol>
+          </li>
+        </ol>
+        <div class="write" style="--n:12"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) The feasible region is every combination of water pallets and sports-drink pallets the battalion could buy that meets the 30-pallet minimum and the electrolyte requirement while fitting on the trucks: every possible purchase that satisfies all the constraints.</p>
+          <p>(b) The missing corner is where the electrolyte line meets the truck line:</p>
+          <p>&nbsp;&nbsp;<span class="var">x</span><sub>1</sub> + 3<span class="var">x</span><sub>2</sub> = 60 &rarr; <span class="var">x</span><sub>1</sub> = 60 &minus; 3<span class="var">x</span><sub>2</sub><br>
+          &nbsp;&nbsp;2(60 &minus; 3<span class="var">x</span><sub>2</sub>) + <span class="var">x</span><sub>2</sub> = 80 &rarr; 120 &minus; 5<span class="var">x</span><sub>2</sub> = 80 &rarr; <span class="var">x</span><sub>2</sub> = 8, &nbsp;<span class="var">x</span><sub>1</sub> = 60 &minus; 24 = 36</p>
+          <p>Corner <b class="ans">(36, 8)</b>; <span class="var">C</span> = 200(36) + 350(8) = 7,200 + 2,800 = <b class="ans">$10,000</b>.</p>
+          <p>(c) <b>Buy 15 pallets of water and 15 pallets of sports drink</b>, for a minimum purchasing cost of <b>$8,250</b>. It is the lowest-cost corner point: (15, 15) at $8,250 &lt; $10,000 &lt; $10,500 &lt; $28,000.</p>
+          <figure>
+            <svg viewBox="0 0 620 510" role="img" aria-label="Feasible region for the hydration purchase LP">
+<line class="grid-min" x1="70.0" y1="450.0" x2="70.0" y2="40.0"/>
+<text class="lbl" x="70.0" y="467.0" text-anchor="middle">0</text>
+<line class="grid-min" x1="153.3" y1="450.0" x2="153.3" y2="40.0"/>
+<text class="lbl" x="153.3" y="467.0" text-anchor="middle">10</text>
+<line class="grid-min" x1="236.7" y1="450.0" x2="236.7" y2="40.0"/>
+<text class="lbl" x="236.7" y="467.0" text-anchor="middle">20</text>
+<line class="grid-min" x1="320.0" y1="450.0" x2="320.0" y2="40.0"/>
+<text class="lbl" x="320.0" y="467.0" text-anchor="middle">30</text>
+<line class="grid-min" x1="403.3" y1="450.0" x2="403.3" y2="40.0"/>
+<text class="lbl" x="403.3" y="467.0" text-anchor="middle">40</text>
+<line class="grid-min" x1="486.7" y1="450.0" x2="486.7" y2="40.0"/>
+<text class="lbl" x="486.7" y="467.0" text-anchor="middle">50</text>
+<line class="grid-min" x1="570.0" y1="450.0" x2="570.0" y2="40.0"/>
+<text class="lbl" x="570.0" y="467.0" text-anchor="middle">60</text>
+<line class="grid-min" x1="70.0" y1="450.0" x2="570.0" y2="450.0"/>
+<text class="lbl" x="62.0" y="454.0" text-anchor="end">0</text>
+<line class="grid-min" x1="70.0" y1="401.8" x2="570.0" y2="401.8"/>
+<text class="lbl" x="62.0" y="405.8" text-anchor="end">10</text>
+<line class="grid-min" x1="70.0" y1="353.5" x2="570.0" y2="353.5"/>
+<text class="lbl" x="62.0" y="357.5" text-anchor="end">20</text>
+<line class="grid-min" x1="70.0" y1="305.3" x2="570.0" y2="305.3"/>
+<text class="lbl" x="62.0" y="309.3" text-anchor="end">30</text>
+<line class="grid-min" x1="70.0" y1="257.1" x2="570.0" y2="257.1"/>
+<text class="lbl" x="62.0" y="261.1" text-anchor="end">40</text>
+<line class="grid-min" x1="70.0" y1="208.8" x2="570.0" y2="208.8"/>
+<text class="lbl" x="62.0" y="212.8" text-anchor="end">50</text>
+<line class="grid-min" x1="70.0" y1="160.6" x2="570.0" y2="160.6"/>
+<text class="lbl" x="62.0" y="164.6" text-anchor="end">60</text>
+<line class="grid-min" x1="70.0" y1="112.4" x2="570.0" y2="112.4"/>
+<text class="lbl" x="62.0" y="116.4" text-anchor="end">70</text>
+<line class="grid-min" x1="70.0" y1="64.1" x2="570.0" y2="64.1"/>
+<text class="lbl" x="62.0" y="68.1" text-anchor="end">80</text>
+<polygon points="70.0,305.3 195.0,377.6 370.0,411.4 70.0,64.1" fill="#e9e9e5" stroke="none"/>
+<line class="fitline" x1="70.0" y1="305.3" x2="320.0" y2="450.0"/>
+<line class="fitline" x1="70.0" y1="353.5" x2="570.0" y2="450.0"/>
+<line class="fitline" x1="70.0" y1="64.1" x2="403.3" y2="450.0"/>
+<line class="dash" x1="70.0" y1="353.5" x2="361.7" y2="450.0"/>
+<line class="fitline" style="stroke:#b23a3a" x1="70.0" y1="336.3" x2="413.8" y2="450.0"/>
+<line class="dash" x1="70.0" y1="305.3" x2="507.5" y2="450.0"/>
+<rect x="376.7" y="57.8" width="200" height="50" fill="#fff" stroke="var(--rule)"/>
+<line class="dash" x1="386.7" y1="73.8" x2="414.7" y2="73.8"/>
+<text class="lbl" x="422.7" y="77.8" style="fill:var(--ink)">C = 7,000 and C = 10,500</text>
+<line class="fitline" style="stroke:#b23a3a" x1="386.7" y1="93.8" x2="414.7" y2="93.8"/>
+<text class="lbl" x="422.7" y="97.8" style="fill:var(--ink)">C = 8,250 (optimal)</text>
+<circle class="pt" cx="70.0" cy="305.3" r="5"/>
+<text class="lbl" x="80.0" y="309.3" style="fill:var(--ink);font-weight:500">(0, 30)</text>
+<circle class="pt" cx="195.0" cy="377.6" r="5"/>
+<text class="lbl" x="129.0" y="401.6" style="fill:var(--ink);font-weight:500">(15, 15)</text>
+<circle class="pt" cx="70.0" cy="64.1" r="5"/>
+<text class="lbl" x="80.0" y="68.1" style="fill:var(--ink);font-weight:500">(0, 80)</text>
+<circle class="pt" cx="370.0" cy="411.4" r="5"/>
+<text class="lbl" x="380.0" y="403.4" style="fill:var(--ink);font-weight:500">(36, 8)</text>
+<line class="ax" x1="70.0" y1="450.0" x2="570.0" y2="450.0"/>
+<line class="ax" x1="70.0" y1="450.0" x2="70.0" y2="40.0"/>
+<text class="lbl-ax" x="320.0" y="490" text-anchor="middle">Water pallets (x₁)</text>
+<text class="lbl-ax" transform="translate(22 245.0) rotate(-90)" text-anchor="middle">Sports-drink pallets (x₂)</text>
+</svg>
+            <figcaption>Dashed: C = 7,000 (misses the region entirely) and C = 10,500. Red: C = 8,250, the lowest level curve that still touches the region, at (15, 15).</figcaption>
+          </figure>
+          <p>(d) Level curve <span class="var">C</span> = 7,000 runs from (35, 0) to (0, 20); <span class="var">C</span> = 10,500 runs from (52.5, 0) to (0, 30). Every level curve has the same slope, &minus;200/350. For a minimization, slide the level curve toward lower cost (toward the origin) until it is about to leave the feasible region; the <b>last feasible point it touches</b> is the optimum, here (15, 15). <span class="var">C</span> = 7,000 misses the region, so $7,000 is not achievable.</p>
+          <p>(e) Circle <b class="ans"><span class="var">x</span><sub>1</sub> + 3<span class="var">x</span><sub>2</sub> &ge; 60</b>. At the optimal purchase, the battalion provides exactly 15 + 3(15) = 60 units of electrolytes, the surgeon's minimum, with nothing extra. This requirement is what stops the battalion from buying a cheaper mix. On the graph, the optimum sits on the electrolyte line.</p>
+          <p>(f) Let <span class="var">c</span> be the sports-drink cost. Two methods, same answer:</p>
+          <ul>
+            <li><b>Slopes.</b> The optimum is where the binding lines <span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> = 30 (slope &minus;1) and <span class="var">x</span><sub>1</sub> + 3<span class="var">x</span><sub>2</sub> = 60 (slope &minus;1/3) cross. The objective slope &minus;200/<span class="var">c</span> must stay between them: 1/3 &le; 200/<span class="var">c</span> &le; 1, so 200 &le; <span class="var">c</span> &le; 600.</li>
+            <li><b>Neighboring corners.</b> (15, 15) must cost no more than its neighbors. vs (0, 30): 3,000 + 15<span class="var">c</span> &le; 30<span class="var">c</span> &rarr; <span class="var">c</span> &ge; 200. vs (36, 8): 3,000 + 15<span class="var">c</span> &le; 7,200 + 8<span class="var">c</span> &rarr; 7<span class="var">c</span> &le; 4,200 &rarr; <span class="var">c</span> &le; 600.</li>
+          </ul>
+          <p>Range = <b class="ans">$200 &le; c &le; $600</b> per sports-drink pallet. As long as a sports-drink pallet costs between $200 and $600, buying 15 and 15 remains optimal (the total cost changes, the plan does not).</p>
+          <p>(g) If the electrolyte requirement increases from 60 to 61 units, the minimum <b>total purchasing cost increases by $75</b>. Truck space is <b>not binding</b>: the optimal purchase uses 2(15) + 15 = 45 of the 80 units, leaving 35 unused. One more unit of truck space changes nothing, so it is worth $0.</p>
+          <p>(h) (i) <b>Proportionality</b> &nbsp; (ii) <b>Divisibility</b> &nbsp; (iii) <b>Certainty</b> &nbsp; (iv) <b>Additivity</b></p>
+          <div class="miss"><b>Lost points on WPR 3</b>(f) solving for the <em>other</em> coefficient: read which cost the question asks about. (g) saying cost "changes" or "increases" with no number, or getting the direction wrong. WPR 3 gave 3 of 5 for "the total processing time will increase" when the shadow price said it would decrease. Say which way and by how much.</div>
+          <div class="rubric">(a) 3: all points that satisfy all constraints, in context. (b) 10: system set up 4, solved 4, cost 2. Reading (36, 8) off the graph with no system: 2 of 10. (c) 5: picking the <em>maximum</em> corner on a minimization caps at 2. (d) 5. (e) 2 + 4: "LHS = RHS" with no context earns 1. (f) 6. (g) 3 + 2. (h) 1 each.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q12">
+      <div class="q-head"><span class="q-num">12.</span><div class="q-body"><b>What-if analysis and robust optimization.</b> <span class="flag">Gate 5 + WPR 3 shape</span></div><span class="pts">16 pts</span></div>
+      <div class="q-body">
+        <p>Continue with the hydration LP from Question 11.</p>
+        <ol class="sub" type="a">
+          <li><b>(4 pts)</b> For each parameter, state which part of the graph changes when it changes (the feasible region or the level curves) and how. (i) A right-hand side <span class="var">b</span><sub>i</sub>. (ii) An objective coefficient <span class="var">c</span><sub>j</sub>.</li>
+          <li><b>(2 pts)</b> If one of your estimates is wrong, which is more dangerous: a wrong <span class="var">b</span><sub>i</sub> or a wrong <span class="var">c</span><sub>j</sub>? Why?</li>
+          <li><b>(6 pts)</b> Historical data shows usable truck space has ranged from <b>70 to 80</b> units (vehicle breakdowns) and the surgeon's electrolyte requirement has ranged from <b>60 to 72</b> units (temperature). Reformulate both constraints to find the robust solution, and justify your choice.</li>
+          <li><b>(4 pts)</b> Find the robust optimal purchase and its cost. Use the shadow price from Question 11 to check your cost.</li>
+        </ol>
+        <div class="write" style="--n:8"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a)(i) A right-hand side moves a constraint line parallel to itself, so the <b>feasible region</b> grows or shrinks. (ii) An objective coefficient changes the <b>slope of the level curves</b>; the feasible region does not move.</p>
+          <p>(b) <b>A wrong <span class="var">b</span><sub>i</sub>.</b> It changes the feasible region, so the "optimal" plan may not actually be feasible: you could buy a mix that does not meet the real electrolyte requirement. A wrong <span class="var">c</span><sub>j</sub> still gives a feasible plan, just possibly not the cheapest one.</p>
+          <p>(c) Use the <b>worst case</b> of each range:</p>
+          <ul>
+            <li>Truck space: <b class="ans">2<span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> &le; 70</b>. For a &le; capacity, the worst case is the <em>smallest</em> capacity.</li>
+            <li>Electrolytes: <b class="ans"><span class="var">x</span><sub>1</sub> + 3<span class="var">x</span><sub>2</sub> &ge; 72</b>. For a &ge; requirement, the worst case is the <em>largest</em> requirement.</li>
+          </ul>
+          <p>Justification: a robust solution is <b>guaranteed to be feasible</b> no matter which value in the historical range actually occurs. A plan built on 80 units of truck space or 60 units of electrolytes could fail on the day.</p>
+          <p>(d) Total-pallet and electrolyte lines still bind: <span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> = 30 and <span class="var">x</span><sub>1</sub> + 3<span class="var">x</span><sub>2</sub> = 72 &rarr; 2<span class="var">x</span><sub>2</sub> = 42 &rarr; <span class="var">x</span><sub>2</sub> = 21, <span class="var">x</span><sub>1</sub> = 9. Truck check: 2(9) + 21 = 39 &le; 70 &#10003;. Cost = 200(9) + 350(21) = 1,800 + 7,350 = <b class="ans">$9,150</b> for <b>9 water and 21 sports-drink pallets</b>.</p>
+          <p>Shadow-price check: the requirement went up 12 units at $75 each: 8,250 + 12(75) = 9,150 &#10003;. Tightening truck space to 70 cost nothing, because truck space was not binding.</p>
+          <div class="miss"><b>Lost points on WPR 3</b>"Worst case scenario" with no mention of feasibility earned 9 of 12 on the justification. Full credit says the robust answer <b>always stays feasible</b>.</div>
+          <div class="rubric">(a) 2 + 2 &middot; (b) 2 &middot; (c) 2 per constraint + 2 justification &middot; (d) 4. Using the average of a range is a minor error at best; it is not robust.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q13">
+      <div class="q-head"><span class="q-num">13.</span><div class="q-body"><b>Where does the 60 come from?</b> <span class="flag">Gate 5 shape</span></div><span class="pts">6 pts</span></div>
+      <div class="q-body">
+        <p>For next year's exercise you must estimate the weekly sports-drink demand (pallets) used as a right-hand side. Twelve weeks of data trend steadily upward. The mean of the 12 weeks is 50.75 pallets; a regression on week number gives <span class="var">&ycirc;</span> = 41 + 1.5 &middot; week.</p>
+        <ol class="sub" type="a">
+          <li>Estimate demand for week 13 with each method.</li>
+          <li>Which estimate belongs in the LP? Explain, using the data.</li>
+        </ol>
+        <div class="write" style="--n:4"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) Mean: <b class="ans">50.75</b> pallets. Regression: 41 + 1.5(13) = <b class="ans">60.5</b> pallets.</p>
+          <p>(b) <b>The regression estimate.</b> Demand is increasing over time, so the mean of past weeks describes the middle of the data, not where demand is now heading. Using 50.75 would understate week 13 by about 10 pallets and the plan would come up short.</p>
+          <div class="rubric">(a) 2 &middot; (b) 4: must say demand changes over time. Arguing mean vs median without the trend earns 2.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ PART V ═════════════════════════ -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Part V</b> <span>&middot;</span> <span>54 points</span> <span>&middot;</span> <span>Block 3 networks</span></div>
+      <h2 class="part">Network Optimization</h2>
+      <p class="scope">Lessons 53&ndash;60. Transportation, minimum cost flow, max flow and shortest path: choosing the model, drawing it, formulating it, and reading Solver's answer. Max flow and shortest path have not been on a graded event yet.</p>
+    </div>
+
+    <div class="q" id="q14">
+      <div class="q-head"><span class="q-num">14.</span><div class="q-body"><b>Which network model?</b></div><span class="pts">8 pts</span></div>
+      <div class="q-body">
+        <p>Name the network model that fits each problem (transportation, minimum cost flow, max flow, or shortest path), and give the one feature that tells you.</p>
+        <ol class="sub" type="a">
+          <li>Find the fastest route for a medevac vehicle from the aid station to the CSH across a road network.</li>
+          <li>Two ammunition supply points ship directly to four companies; each route has a cost per pallet.</li>
+          <li>Fuel moves from a port through rail hubs and depots to units; arcs have costs and some have capacities.</li>
+          <li>How many trucks per hour can the road network move from the LSA to the objective, given each road's capacity?</li>
+        </ol>
+        <div class="write" style="--n:4"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <b class="ans">Shortest path</b>: one origin, one destination, minimize total distance or time; one unit travels.</p>
+          <p>(b) <b class="ans">Transportation</b>: supply nodes ship <em>directly</em> to demand nodes, no intermediate nodes, cost per unit on each route.</p>
+          <p>(c) <b class="ans">Minimum cost flow</b>: transshipment nodes (hubs, depots) that pass flow through, with costs and capacities.</p>
+          <p>(d) <b class="ans">Max flow</b>: maximize the total flow from a source to a sink subject to arc capacities; there are no costs.</p>
+          <p>Transportation and shortest path are both special cases of minimum cost flow.</p>
+          <div class="rubric">1 pt model, 1 pt feature, each part.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q15">
+      <div class="q-head"><span class="q-num">15.</span><div class="q-body"><b>Depots to FOBs.</b> <span class="flag">WPR 3 shape</span></div><span class="pts">18 pts</span></div>
+      <div class="q-body">
+        <p>Two depots ship pallets of class IV supplies directly to three FOBs. Cost per pallet is on each arc. Total supply equals total demand (120 pallets). Let <span class="var">x</span><sub>ij</sub> = pallets shipped from depot <span class="var">i</span> to FOB <span class="var">j</span>.</p>
+        <figure>
+          <svg viewBox="0 0 600 300" role="img" aria-label="Transportation network: two depots to three FOBs">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a3a"/></marker></defs>
+<line x1="133.9" y1="68.0" x2="444.1" y2="42.2" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="365.2" y="37.8" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="376.4" y="50.8" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$4</text>
+<line x1="133.4" y1="75.2" x2="444.6" y2="144.4" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="365.2" y="119.2" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="376.4" y="132.2" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$6</text>
+<line x1="131.2" y1="81.2" x2="447.0" y2="247.9" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="365.2" y="200.6" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="376.4" y="213.6" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$9</text>
+<line x1="131.2" y1="218.8" x2="447.0" y2="52.1" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="365.2" y="79.4" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="376.4" y="92.4" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$5</text>
+<line x1="133.4" y1="224.8" x2="444.6" y2="155.6" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="365.2" y="160.8" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="376.4" y="173.8" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$3</text>
+<line x1="133.9" y1="232.0" x2="444.1" y2="257.8" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="365.2" y="242.2" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="376.4" y="255.2" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$7</text>
+<circle cx="110" cy="70" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="110" y="75" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">D1</text>
+<text class="lbl" x="110" y="110" text-anchor="middle">supply 50</text>
+<circle cx="110" cy="230" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="110" y="235" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">D2</text>
+<text class="lbl" x="110" y="270" text-anchor="middle">supply 70</text>
+<circle cx="470" cy="40" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="470" y="45" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">F1</text>
+<circle cx="470" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="470" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">F2</text>
+<circle cx="470" cy="260" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="470" y="265" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">F3</text>
+<text class="lbl" x="502" y="44">demand 30</text><text class="lbl" x="502" y="154">demand 40</text><text class="lbl" x="502" y="264">demand 50</text></svg>
+          <figcaption>Transportation network. Arc labels are cost per pallet.</figcaption>
+        </figure>
+        <ol class="sub" type="a">
+          <li><b>(8 pts)</b> Write the complete LP: objective, two supply constraints, three demand constraints, non-negativity.</li>
+          <li><b>(4 pts)</b> Solver returns <span class="var">x</span><sub>11</sub> = 30, <span class="var">x</span><sub>13</sub> = 20, <span class="var">x</span><sub>22</sub> = 40, <span class="var">x</span><sub>23</sub> = 30, all others 0. Verify that this plan meets every supply and demand, compute its total cost, and state the plan in plain language.</li>
+          <li><b>(3 pts)</b> FOB 3's demand rises to 60 and nothing else changes. What happens when you run Solver, and how would you fix the model?</li>
+          <li><b>(3 pts)</b> Instead, depot 2 receives extra stock and now holds 90 pallets. Which constraints change, and how?</li>
+        </ol>
+        <div class="write" style="--n:8"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <b>min</b> &nbsp;4<span class="var">x</span><sub>11</sub> + 6<span class="var">x</span><sub>12</sub> + 9<span class="var">x</span><sub>13</sub> + 5<span class="var">x</span><sub>21</sub> + 3<span class="var">x</span><sub>22</sub> + 7<span class="var">x</span><sub>23</sub></p>
+          <p><b>subject to</b></p>
+          <ul>
+            <li>Depot 1: <span class="var">x</span><sub>11</sub> + <span class="var">x</span><sub>12</sub> + <span class="var">x</span><sub>13</sub> = 50</li>
+            <li>Depot 2: <span class="var">x</span><sub>21</sub> + <span class="var">x</span><sub>22</sub> + <span class="var">x</span><sub>23</sub> = 70</li>
+            <li>FOB 1: 0 &minus; (<span class="var">x</span><sub>11</sub> + <span class="var">x</span><sub>21</sub>) = &minus;30 &nbsp;&nbsp;(equivalently <span class="var">x</span><sub>11</sub> + <span class="var">x</span><sub>21</sub> = 30)</li>
+            <li>FOB 2: 0 &minus; (<span class="var">x</span><sub>12</sub> + <span class="var">x</span><sub>22</sub>) = &minus;40</li>
+            <li>FOB 3: 0 &minus; (<span class="var">x</span><sub>13</sub> + <span class="var">x</span><sub>23</sub>) = &minus;50</li>
+            <li>all <span class="var">x</span><sub>ij</sub> &ge; 0</li>
+          </ul>
+          <p>The "Out &minus; In = <span class="var">b</span>" form matches the minimum cost flow equation sheet: supply nodes have positive <span class="var">b</span>, demand nodes negative. Both forms earned full credit on WPR 3.</p>
+          <p>(b) Depot 1 ships 30 + 20 = 50 &#10003;; depot 2 ships 40 + 30 = 70 &#10003;; FOB 1 gets 30 &#10003;; FOB 2 gets 40 &#10003;; FOB 3 gets 20 + 30 = 50 &#10003;. Cost = 4(30) + 9(20) + 3(40) + 7(30) = 120 + 180 + 120 + 210 = <b class="ans">$630</b>. Depot 1 sends 30 pallets to FOB 1 and 20 to FOB 3; depot 2 sends 40 to FOB 2 and 30 to FOB 3, for a minimum shipping cost of $630.</p>
+          <p>(c) Total demand (130) now exceeds total supply (120), so the "=" demand constraints cannot all be met: Solver reports <b>no feasible solution</b>. Fix: add a <b>dummy depot</b> with 10 pallets of supply (cost 0 or a shortage penalty); whatever the dummy "ships" is unmet demand, and the solution tells you which FOB goes short.</p>
+          <p>(d) Supply (140) now exceeds demand (120). The supply constraints become <b>&le;</b>: depot 1 &le; 50 and depot 2 &le; 90. A depot cannot ship more than it holds, but it does not have to ship everything. Demand constraints stay "=" (or &ge;).</p>
+          <div class="miss"><b>Major errors on WPR 3</b>Demand inequality in the wrong direction (&le; 30), coefficients inside the constraints, a negative right-hand side on the "In" form, and swapped subscripts. Each was &minus;2.</div>
+          <div class="rubric">(a) 8: objective 3, supply 2, demand 3 &middot; (b) 4 &middot; (c) 3 &middot; (d) 3.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q16">
+      <div class="q-head"><span class="q-num">16.</span><div class="q-body"><b>Fuel through the rail hub.</b> <span class="flag">Min cost flow</span></div><span class="pts">12 pts</span></div>
+      <div class="q-body">
+        <p>Fuel (thousands of gallons) moves from the port through a rail hub to two depots. Each arc shows cost per thousand gallons, and a capacity where one exists. Node supplies and demands <span class="var">b</span><sub>i</sub> are under each node.</p>
+        <figure>
+          <svg viewBox="0 0 620 310" role="img" aria-label="Minimum cost flow network: port, rail hub, two depots">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a3a"/></marker></defs>
+<line x1="102.2" y1="140.9" x2="275.9" y2="69.8" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="154.9" y="107.0" width="80.0" height="17" fill="#fff"/>
+<text class="lbl" x="194.9" y="120.0" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$2, cap 60</text>
+<line x1="101.8" y1="159.9" x2="276.3" y2="239.2" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="173.4" y="201.8" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="184.6" y="214.8" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$6</text>
+<line x1="300.0" y1="84.0" x2="300.0" y2="224.0" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="275.8" y="145.0" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="287.0" y="158.0" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$2</text>
+<line x1="322.2" y1="69.1" x2="495.9" y2="140.2" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="393.9" y="107.0" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="405.1" y="120.0" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$3</text>
+<line x1="321.8" y1="240.1" x2="496.3" y2="160.8" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="375.4" y="201.8" width="80.0" height="17" fill="#fff"/>
+<text class="lbl" x="415.4" y="214.8" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">$1, cap 20</text>
+<circle cx="80" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="80" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">P</text>
+<text class="lbl" x="80" y="190" text-anchor="middle">Port  b = +80</text>
+<circle cx="300" cy="60" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="300" y="65" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">H</text>
+<text class="lbl" x="300" y="27" text-anchor="middle">Rail hub  b = 0</text>
+<circle cx="300" cy="250" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="300" y="255" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">A</text>
+<text class="lbl" x="300" y="290" text-anchor="middle">Depot A  b = −30</text>
+<circle cx="520" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="520" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">B</text>
+<text class="lbl" x="520" y="190" text-anchor="middle">Depot B  b = −50</text>
+</svg>
+          <figcaption>Minimum cost flow network. Positive b is supply, negative b is demand, 0 is a transshipment node.</figcaption>
+        </figure>
+        <ol class="sub" type="a">
+          <li><b>(6 pts)</b> Write the flow-balance constraint for each of the four nodes in the form Out &minus; In = <span class="var">b</span><sub>i</sub>, and the capacity constraints.</li>
+          <li><b>(2 pts)</b> Why must the <span class="var">b</span><sub>i</sub> add to zero for this model to have a solution with "=" constraints?</li>
+          <li><b>(2 pts)</b> Solver returns <span class="var">x</span><sub>PH</sub> = 60, <span class="var">x</span><sub>PA</sub> = 20, <span class="var">x</span><sub>HA</sub> = 10, <span class="var">x</span><sub>HB</sub> = 50, <span class="var">x</span><sub>AB</sub> = 0. Compute the total cost.</li>
+          <li><b>(2 pts)</b> Arc P&rarr;H is at its capacity. If its capacity rose from 60 to 61, would total cost go up or down, and by how much?</li>
+        </ol>
+        <div class="write" style="--n:7"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a)</p>
+          <ul>
+            <li>Port P: (<span class="var">x</span><sub>PH</sub> + <span class="var">x</span><sub>PA</sub>) &minus; 0 = 80</li>
+            <li>Hub H: (<span class="var">x</span><sub>HA</sub> + <span class="var">x</span><sub>HB</sub>) &minus; <span class="var">x</span><sub>PH</sub> = 0</li>
+            <li>Depot A: <span class="var">x</span><sub>AB</sub> &minus; (<span class="var">x</span><sub>PA</sub> + <span class="var">x</span><sub>HA</sub>) = &minus;30</li>
+            <li>Depot B: 0 &minus; (<span class="var">x</span><sub>HB</sub> + <span class="var">x</span><sub>AB</sub>) = &minus;50</li>
+            <li>Capacities: 0 &le; <span class="var">x</span><sub>PH</sub> &le; 60, &nbsp;0 &le; <span class="var">x</span><sub>AB</sub> &le; 20, all other <span class="var">x</span><sub>ij</sub> &ge; 0</li>
+          </ul>
+          <p>Objective (not asked): min 2<span class="var">x</span><sub>PH</sub> + 6<span class="var">x</span><sub>PA</sub> + 2<span class="var">x</span><sub>HA</sub> + 3<span class="var">x</span><sub>HB</sub> + 1<span class="var">x</span><sub>AB</sub>.</p>
+          <p>(b) 80 + 0 &minus; 30 &minus; 50 = 0. Every gallon that leaves a supply node must end at a demand node. If supply and demand did not balance, some "=" constraint could not hold and the model would be infeasible.</p>
+          <p>(c) 2(60) + 6(20) + 2(10) + 3(50) + 1(0) = 120 + 120 + 20 + 150 = <b class="ans">$410</b> (thousand gallons times cost per thousand gallons). Depot A receives 20 + 10 = 30 and depot B receives 50, as required.</p>
+          <p>(d) <b>Down by $2.</b> One more thousand gallons can go P&rarr;H&rarr;A for 2 + 2 = 4 instead of P&rarr;A for 6, saving 2. Total cost becomes $408. A binding capacity has a value, just like a binding constraint in Part IV.</p>
+          <p>Note: this network has a second optimal solution with the same $410 cost (send 30 on H&rarr;A, 30 on H&rarr;B, and 20 on P&rarr;A&rarr;B). Solver may return either. Both meet every node and cost the same.</p>
+          <div class="rubric">(a) 1 per node, 2 for capacities &middot; (b) 2 &middot; (c) 2 &middot; (d) 2.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q17">
+      <div class="q-head"><span class="q-num">17.</span><div class="q-body"><b>Trucks to the objective.</b> <span class="flag">Max flow</span></div><span class="pts">9 pts</span></div>
+      <div class="q-body">
+        <p>Each arc shows the most trucks per hour the road can carry. You want the most trucks per hour from the LSA (S) to the objective (T).</p>
+        <figure>
+          <svg viewBox="0 0 560 290" role="img" aria-label="Max flow network: four nodes, arc capacities in trucks per hour">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a3a"/></marker></defs>
+<line x1="92.1" y1="130.5" x2="256.1" y2="60.2" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="168.9" y="96.9" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="180.1" y="109.9" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">10</text>
+<line x1="92.1" y1="149.5" x2="256.1" y2="219.8" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="162.3" y="186.9" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="169.9" y="199.9" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">8</text>
+<line x1="280.0" y1="74.0" x2="280.0" y2="204.0" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="259.4" y="130.0" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="267.0" y="143.0" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">4</text>
+<line x1="302.1" y1="59.5" x2="466.1" y2="129.8" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="372.3" y="96.9" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="379.9" y="109.9" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">5</text>
+<line x1="302.1" y1="220.5" x2="466.1" y2="150.2" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="378.9" y="186.9" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="390.1" y="199.9" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">11</text>
+<circle cx="70" cy="140" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="70" y="145" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">S</text>
+<text class="lbl" x="70" y="180" text-anchor="middle">LSA</text>
+<circle cx="280" cy="50" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="280" y="55" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">1</text>
+<circle cx="280" cy="230" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="280" y="235" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">2</text>
+<circle cx="490" cy="140" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="490" y="145" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">T</text>
+<text class="lbl" x="490" y="180" text-anchor="middle">Objective</text>
+</svg>
+          <figcaption>Max flow network. Arc labels are capacities in trucks per hour.</figcaption>
+        </figure>
+        <ol class="sub" type="a">
+          <li><b>(4 pts)</b> Formulate the max flow LP. Define your variables.</li>
+          <li><b>(3 pts)</b> Solver's maximum is 16 trucks per hour. Show a flow on every arc that achieves 16 and respects every capacity.</li>
+          <li><b>(2 pts)</b> The engineers can widen one road. Should they widen S&rarr;1? Which roads limit the flow?</li>
+        </ol>
+        <div class="write" style="--n:7"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <span class="var">x</span><sub>ij</sub> = trucks per hour on road <span class="var">i</span>&rarr;<span class="var">j</span>. Add an artificial arc T&rarr;S with flow <span class="var">x</span><sub>TS</sub> (the total sent around the network) and</p>
+          <ul>
+            <li><b>max</b> &nbsp;<span class="var">x</span><sub>TS</sub></li>
+            <li><b>subject to</b>, Out &minus; In = 0 at every node: &nbsp;S: <span class="var">x</span><sub>S1</sub> + <span class="var">x</span><sub>S2</sub> &minus; <span class="var">x</span><sub>TS</sub> = 0; &nbsp;1: <span class="var">x</span><sub>12</sub> + <span class="var">x</span><sub>1T</sub> &minus; <span class="var">x</span><sub>S1</sub> = 0; &nbsp;2: <span class="var">x</span><sub>2T</sub> &minus; <span class="var">x</span><sub>S2</sub> &minus; <span class="var">x</span><sub>12</sub> = 0; &nbsp;T: <span class="var">x</span><sub>TS</sub> &minus; <span class="var">x</span><sub>1T</sub> &minus; <span class="var">x</span><sub>2T</sub> = 0</li>
+            <li>Capacities: 0 &le; <span class="var">x</span><sub>S1</sub> &le; 10, 0 &le; <span class="var">x</span><sub>S2</sub> &le; 8, 0 &le; <span class="var">x</span><sub>12</sub> &le; 4, 0 &le; <span class="var">x</span><sub>1T</sub> &le; 5, 0 &le; <span class="var">x</span><sub>2T</sub> &le; 11; <span class="var">x</span><sub>TS</sub> &ge; 0</li>
+          </ul>
+          <p>Equivalent form, also correct: maximize the flow out of S, <span class="var">x</span><sub>S1</sub> + <span class="var">x</span><sub>S2</sub>, with Out &minus; In = 0 at nodes 1 and 2. Use whichever form your section used.</p>
+          <p>(b) One answer: <span class="var">x</span><sub>S1</sub> = 9, <span class="var">x</span><sub>S2</sub> = 7, <span class="var">x</span><sub>12</sub> = 4, <span class="var">x</span><sub>1T</sub> = 5, <span class="var">x</span><sub>2T</sub> = 11. Node 1: in 9, out 4 + 5 = 9 &#10003;. Node 2: in 7 + 4 = 11, out 11 &#10003;. Into T: 5 + 11 = <b class="ans">16</b>. Every flow is at or under its capacity.</p>
+          <p>(c) <b>No.</b> Only 9 of S&rarr;1's 10 trucks can even be used. The limit is the two roads into the objective, <b>1&rarr;T (5) and 2&rarr;T (11)</b>: together they carry exactly 16, and every truck must use one of them. Widen one of those. (This set of arcs is the <em>minimum cut</em>: its capacity equals the max flow.)</p>
+          <div class="rubric">(a) 4: variables 1, objective 1, conservation 1, capacities 1 &middot; (b) 3 &middot; (c) 2.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q18">
+      <div class="q-head"><span class="q-num">18.</span><div class="q-body"><b>Fastest medevac route.</b> <span class="flag">Shortest path</span></div><span class="pts">7 pts</span></div>
+      <div class="q-body">
+        <p>Arc labels are driving times in minutes. Find the fastest route from S to T.</p>
+        <figure>
+          <svg viewBox="0 0 660 300" role="img" aria-label="Shortest path network with travel times in minutes">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a3a"/></marker></defs>
+<line x1="81.2" y1="138.8" x2="227.0" y2="62.1" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="153.5" y="101.5" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="161.1" y="114.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">7</text>
+<line x1="81.2" y1="161.2" x2="227.0" y2="237.9" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="141.3" y="201.5" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="148.9" y="214.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">3</text>
+<line x1="250.0" y1="226.0" x2="250.0" y2="76.0" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="255.4" y="140.0" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="263.0" y="153.0" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">2</text>
+<line x1="271.2" y1="61.2" x2="417.0" y2="137.9" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="328.3" y="70.5" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="335.9" y="83.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">4</text>
+<line x1="271.2" y1="238.8" x2="417.0" y2="162.1" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="343.5" y="201.5" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="351.1" y="214.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">9</text>
+<line x1="273.1" y1="56.6" x2="575.0" y2="142.9" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="487.2" y="124.5" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="498.4" y="137.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">10</text>
+<line x1="464.0" y1="150.0" x2="574.0" y2="150.0" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="512.4" y="153.0" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="520.0" y="166.0" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">3</text>
+<circle cx="60" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="60" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">S</text>
+<text class="lbl" x="60" y="190" text-anchor="middle">Start</text>
+<circle cx="250" cy="50" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="250" y="55" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">A</text>
+<circle cx="250" cy="250" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="250" y="255" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">B</text>
+<circle cx="440" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="440" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">C</text>
+<circle cx="600" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="600" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">T</text>
+<text class="lbl" x="600" y="190" text-anchor="middle">Finish</text>
+</svg>
+          <figcaption>Shortest path network. Arc labels are minutes.</figcaption>
+        </figure>
+        <ol class="sub" type="a">
+          <li><b>(3 pts)</b> Formulate the shortest path LP: objective, and the flow-balance constraint for S, A and T in Out &minus; In = <span class="var">b</span> form. What are <span class="var">b</span><sub>S</sub>, <span class="var">b</span><sub>T</sub>, and <span class="var">b</span> at every other node?</li>
+          <li><b>(3 pts)</b> Find the shortest route and its time. Show at least two other routes you compared.</li>
+          <li><b>(1 pt)</b> In the Solver output, what will the values of the <span class="var">x</span><sub>ij</sub> be, and what do they mean?</li>
+        </ol>
+        <div class="write" style="--n:6"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>(a) <b>min</b> 7<span class="var">x</span><sub>SA</sub> + 3<span class="var">x</span><sub>SB</sub> + 2<span class="var">x</span><sub>BA</sub> + 4<span class="var">x</span><sub>AC</sub> + 9<span class="var">x</span><sub>BC</sub> + 10<span class="var">x</span><sub>AT</sub> + 3<span class="var">x</span><sub>CT</sub>. Send <b>one unit</b> from S to T: <span class="var">b</span><sub>S</sub> = <b>+1</b>, <span class="var">b</span><sub>T</sub> = <b>&minus;1</b>, all others <b>0</b>.</p>
+          <ul>
+            <li>S: (<span class="var">x</span><sub>SA</sub> + <span class="var">x</span><sub>SB</sub>) &minus; 0 = 1</li>
+            <li>A: (<span class="var">x</span><sub>AC</sub> + <span class="var">x</span><sub>AT</sub>) &minus; (<span class="var">x</span><sub>SA</sub> + <span class="var">x</span><sub>BA</sub>) = 0</li>
+            <li>T: 0 &minus; (<span class="var">x</span><sub>AT</sub> + <span class="var">x</span><sub>CT</sub>) = &minus;1</li>
+            <li>all <span class="var">x</span><sub>ij</sub> &ge; 0</li>
+          </ul>
+          <figure>
+            <svg viewBox="0 0 660 300" role="img" aria-label="Shortest path network with travel times in minutes">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a3a"/></marker></defs>
+<line x1="81.2" y1="138.8" x2="227.0" y2="62.1" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="153.5" y="101.5" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="161.1" y="114.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">7</text>
+<line x1="81.2" y1="161.2" x2="227.0" y2="237.9" style="stroke:#b23a3a;stroke-width:2.6;fill:none" marker-end="url(#ahr)"/>
+<rect x="141.3" y="201.5" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="148.9" y="214.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">3</text>
+<line x1="250.0" y1="226.0" x2="250.0" y2="76.0" style="stroke:#b23a3a;stroke-width:2.6;fill:none" marker-end="url(#ahr)"/>
+<rect x="255.4" y="140.0" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="263.0" y="153.0" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">2</text>
+<line x1="271.2" y1="61.2" x2="417.0" y2="137.9" style="stroke:#b23a3a;stroke-width:2.6;fill:none" marker-end="url(#ahr)"/>
+<rect x="328.3" y="70.5" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="335.9" y="83.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">4</text>
+<line x1="271.2" y1="238.8" x2="417.0" y2="162.1" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="343.5" y="201.5" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="351.1" y="214.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">9</text>
+<line x1="273.1" y1="56.6" x2="575.0" y2="142.9" style="stroke:#1a1a1a;stroke-width:1.3;fill:none" marker-end="url(#ah)"/>
+<rect x="487.2" y="124.5" width="22.4" height="17" fill="#fff"/>
+<text class="lbl" x="498.4" y="137.5" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">10</text>
+<line x1="464.0" y1="150.0" x2="574.0" y2="150.0" style="stroke:#b23a3a;stroke-width:2.6;fill:none" marker-end="url(#ahr)"/>
+<rect x="512.4" y="153.0" width="15.2" height="17" fill="#fff"/>
+<text class="lbl" x="520.0" y="166.0" text-anchor="middle" style="fill:var(--ink);font-family:var(--mono);font-size:11.5px">3</text>
+<circle cx="60" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="60" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">S</text>
+<text class="lbl" x="60" y="190" text-anchor="middle">Start</text>
+<circle cx="250" cy="50" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="250" y="55" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">A</text>
+<circle cx="250" cy="250" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="250" y="255" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">B</text>
+<circle cx="440" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="440" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">C</text>
+<circle cx="600" cy="150" r="24" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="600" y="155" text-anchor="middle" style="font-family:var(--serif);font-size:17px;fill:#0d0d0d">T</text>
+<text class="lbl" x="600" y="190" text-anchor="middle">Finish</text>
+</svg>
+            <figcaption>Shortest route in red: S&rarr;B&rarr;A&rarr;C&rarr;T, 12 minutes.</figcaption>
+          </figure>
+          <p>(b) <b class="ans">S&rarr;B&rarr;A&rarr;C&rarr;T = 3 + 2 + 4 + 3 = 12 minutes</b>. Others: S&rarr;A&rarr;C&rarr;T = 14; S&rarr;B&rarr;C&rarr;T = 15; S&rarr;B&rarr;A&rarr;T = 15; S&rarr;A&rarr;T = 17. Going "the long way" through B to reach A beats the direct S&rarr;A road (5 vs 7 minutes).</p>
+          <p>(c) <span class="var">x</span><sub>SB</sub> = <span class="var">x</span><sub>BA</sub> = <span class="var">x</span><sub>AC</sub> = <span class="var">x</span><sub>CT</sub> = 1 and every other <span class="var">x</span><sub>ij</sub> = 0. A 1 means "drive this road," a 0 means "don't." The objective value, 12, is the route's total time in minutes.</p>
+          <div class="rubric">(a) 3 &middot; (b) 3 &middot; (c) 1.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q" id="q19">
+      <div class="q-head"><span class="q-num">19.</span><div class="q-body"><b>Bonus: balancing workload.</b> <span class="flag">WPR 3 bonus shape</span></div><span class="pts">10 pts bonus</span></div>
+      <div class="q-body">
+        <p>Return to Question 15. Depot 1's total shipping cost is 4<span class="var">x</span><sub>11</sub> + 6<span class="var">x</span><sub>12</sub> + 9<span class="var">x</span><sub>13</sub> and depot 2's is 5<span class="var">x</span><sub>21</sub> + 3<span class="var">x</span><sub>22</sub> + 7<span class="var">x</span><sub>23</sub>. The commander requires the two depots' costs to differ by no more than $50. Write linear constraint(s) that enforce this.</p>
+        <div class="write" style="--n:3"></div>
+        <div class="keybox" hidden>
+          <h4>Answer &amp; scoring</h4>
+          <p>"Differ by no more than 50" is |<span class="var">D</span><sub>1</sub> &minus; <span class="var">D</span><sub>2</sub>| &le; 50. An absolute value is not linear, so write it as <b>two</b> constraints:</p>
+          <p>(4<span class="var">x</span><sub>11</sub> + 6<span class="var">x</span><sub>12</sub> + 9<span class="var">x</span><sub>13</sub>) &minus; (5<span class="var">x</span><sub>21</sub> + 3<span class="var">x</span><sub>22</sub> + 7<span class="var">x</span><sub>23</sub>) &le; 50<br>
+          (5<span class="var">x</span><sub>21</sub> + 3<span class="var">x</span><sub>22</sub> + 7<span class="var">x</span><sub>23</sub>) &minus; (4<span class="var">x</span><sub>11</sub> + 6<span class="var">x</span><sub>12</sub> + 9<span class="var">x</span><sub>13</sub>) &le; 50</p>
+          <div class="miss"><b>WPR 3 bonus</b>Writing only the first constraint earned half credit. It stops depot 1 from costing much more than depot 2, but not the reverse.</div>
+          <div class="rubric">10 for both constraints or the absolute-value form; 5 for one.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ STUDY PLAN ═════════════════════════ -->
+  <section class="facil">
+    <div class="tags" style="font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)"><b style="color:var(--black)">How to use this</b></div>
+    <h2>Five sessions to the TEE</h2>
+    <ol class="instr" style="margin-top:18px">
+      <li><b>Copy the card by hand.</b> Print the <a href="ma103-tee-reference.html">TEE reference card</a>, then copy it onto a blank sheet of the same size with the same five colors. Writing it is the first round of studying.</li>
+      <li><b>Parts IV and V, closed book.</b> 140 of the 250 points, and the material most recently taught. Then flip the key and grade yourself against the rubric lines, not just the final numbers.</li>
+      <li><b>Parts I&ndash;III, closed book.</b> These repeat WPR 1 and WPR 2. Every "Lost points" flag is a place the class actually lost points.</li>
+      <li><b>Drills.</b> The card's drills, until the arithmetic is automatic: z-scores, residuals, determinants, corner points, Out &minus; In.</li>
+      <li><b>Redo every question you missed</b> two days later without looking.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <div class="byline"><a href="index.html">Dennis Pezan</a></div>
+    MA103 Data-Driven Modeling &middot; AY27-1 &middot; Unofficial practice material prepared by the course CIC for the TEE study sessions. Question formats follow graded events after their release from academic security; all scenarios and numbers are new. It is not the examination and does not reproduce any secured assessment.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var tog = document.getElementById('keytog');
+  var keys = Array.prototype.slice.call(document.querySelectorAll('.keybox'));
+  function setKeys(on){
+    tog.setAttribute('aria-pressed', on ? 'true' : 'false');
+    keys.forEach(function(k){ k.hidden = !on; });
+    try { localStorage.setItem('ma103.key', on ? '1' : '0'); } catch(e){}
+  }
+  tog.addEventListener('click', function(){ setKeys(tog.getAttribute('aria-pressed') !== 'true'); });
+  var saved = '0';
+  try { saved = localStorage.getItem('ma103.key') || '0'; } catch(e){}
+  setKeys(saved === '1');
+  document.getElementById('pbtn').addEventListener('click', function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
