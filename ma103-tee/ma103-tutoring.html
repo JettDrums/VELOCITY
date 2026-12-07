@@ -140,6 +140,11 @@
     .res-go::after { content: '\2192'; }
     .res:hover .res-go { gap: 11px; }
 
+    .session { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; border: 1px solid var(--black); border-left-width: 4px; padding: 16px 20px; margin: 22px 0 28px; }
+    .session .lab { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--black); width: 100%; }
+    .session .it { font-family: var(--sans); font-size: 15px; color: var(--ink); }
+    .session .it span { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+    .session p { width: 100%; margin: 4px 0 0; font-size: 14px; color: var(--mid); }
     .note { margin-top: 64px; border-top: 2px solid var(--black); padding-top: 16px; }
     .note h2 { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--black); margin: 0 0 18px; }
     .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px 32px; }
@@ -194,6 +199,14 @@
       <div class="tags"><span class="flag">Next exam</span> <span>&middot;</span> <span>Cumulative, Lessons 1&ndash;60</span></div>
       <h2 class="part">TEE</h2>
       <p class="scope">Everything comes back. The newest material (linear programming and the network models) carries the most weight, and max flow and shortest path have never been on a graded event. Work these two in order.</p>
+    </div>
+
+    <div class="session">
+      <div class="lab">TEE study session</div>
+      <div class="it"><span>Date</span>Monday, 14 December</div>
+      <div class="it"><span>Time</span>1600&ndash;1730</div>
+      <div class="it"><span>Location</span>Thayer Hall, 3rd floor</div>
+      <p>MA103 and MA153X share this session. Bring a calculator, your TEE card, and the review packet from your instructor if you have it.</p>
     </div>
 
     <div class="res-grid">
