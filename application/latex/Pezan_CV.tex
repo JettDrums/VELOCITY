@@ -62,16 +62,16 @@
 \entry{United States Military Academy at West Point}{West Point, NY}{B.S., Operations Research (Finance Specialization), Minor in Artificial Intelligence}{Expected May 2029}
 \begin{itemize}
   \item CQPA: 3.571 \;|\; Dean's List, Fall 2025 and Spring 2026
-  \item Research Project: Interdicting Taiwan's Crude Oil Supply (Advisor: LTC Matthew Webb)
+  \item Research Project: Max-Flow Interdiction of Taiwan's Crude Oil Supply (Advisor: LTC Matthew Webb)
 \end{itemize}
 
 %-------------------------------------------------------------- RESEARCH
 \section{Research Experience}
 \entry{Contested Logistics / Network Interdiction Research -- D/Math, USMA}{West Point, NY}{Undergraduate Researcher (Advisor: LTC Matthew Webb)}{Jul 2026 -- Present}
 \begin{itemize}
-  \item Extend LTC Webb's doctoral research on reinforcement learning for maximum-flow network interdiction to a 61-node, 83-edge open-source model of Taiwan's crude oil import network with nine costed adversary action types and 59 interdictable components
+  \item Extend LTC Webb's doctoral research on reinforcement learning for maximum-flow network interdiction to a 61-node, 83-edge open-source model of Taiwan's crude oil import network with nine costed adversary action types; 60 of the 83 edges can be interdicted
   \item Connected the network to a reinforcement-learning interdiction environment, verified it against an independent max-flow calculation, and fixed a targeting-filter issue that could hide the Strait of Hormuz
-  \item Trained an agent for 39 hours whose base-case plan matches the exact optimum (Taiwan keeps 31.7\% of demand), against random (about 90\%) and greedy (70\%) baselines; six sensitivity scenarios still to run
+  \item Trained the RL agent for 3 million steps with a new step reward (Ng, Harada and Russell, 1999); it finds China's best plan, a ring of ten quarantines that leaves Taiwan about 32\% of demand, and stays within 1.4 percentage points of the best known plan in every scenario, against random (95\%) and greedy (70\%) baselines
 \end{itemize}
 
 \entry{Reinforcement Learning for Contested Resupply -- TDAC, U.S. Army}{Fort Lee, VA}{Research Intern, Modeling \& Analysis Division (AIAD; Mentor: MAJ Erica Mikelson)}{Jul 2026}
