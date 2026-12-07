@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MA103 TEE Review Key | Dennis Pezan</title>
+  <meta name="description" content="Worked answer key for the MA103 TEE review packet (Army-Navy Week): z-scores, regression, residual plots, KNN, linear algebra, LP and network models.">
+  <link rel="canonical" href="https://dennis-pezan.com/ma103-tee-review-key.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dennis-pezan.com/ma103-tee-review-key.html">
+  <meta property="og:title" content="MA103 TEE Review Key | Dennis Pezan">
+  <meta property="og:description" content="Worked answer key for the MA103 TEE review packet.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230d0d0d'/><text x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23ffffff' text-anchor='middle'>DP</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #0d0d0d;
+      --ink:    #1a1a1a;
+      --mid:    #4a4a4a;
+      --dim:    #767676;
+      --faint:  #9a9a9a;
+      --rule:   #d8d8d8;
+      --rule-lt:#ececea;
+      --bg:     #ffffff;
+      --bg-off: #f7f7f5;
+      --serif:  'EB Garamond', Georgia, serif;
+      --sans:   'Inter', -apple-system, 'Segoe UI', sans-serif;
+      --mono:   ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(880px, 100%); margin: 0 auto; padding: 0 32px 96px; }
+
+    /* ── sticky control bar ──────────────────────────── */
+    .bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(8px);
+    }
+    .bar-in {
+      width: min(1080px, 100%); margin: 0 auto;
+      padding: 0 32px; min-height: 56px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .bar-home {
+      font-family: var(--serif); font-size: 17px; color: var(--black);
+      text-decoration: none; white-space: nowrap;
+    }
+    .bar-id {
+      font-size: 11px; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--dim); margin-right: auto;
+      padding-left: 14px; border-left: 1px solid var(--rule);
+    }
+    .bar-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .bar-links a {
+      font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent;
+      padding-bottom: 2px; white-space: nowrap;
+    }
+    .bar-links a:hover { color: var(--black); border-bottom-color: var(--black); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .btn {
+      background: none; border: 1px solid var(--rule); padding: 4px 11px;
+      font-size: 10.5px; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--mid); transition: .15s;
+    }
+    .btn:hover { border-color: var(--black); color: var(--black); }
+    .btn:focus-visible, .switch:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+    .switch {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: none; border: 1px solid var(--rule); padding: 5px 12px;
+      font-size: 10.5px; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--mid); transition: .15s;
+    }
+    .switch .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); flex: none; }
+    .switch[aria-pressed="true"] { background: var(--black); border-color: var(--black); color: #fff; }
+    .switch[aria-pressed="true"] .dot { background: #fff; }
+
+
+    /* ── document body ───────────────────────────────── */
+    .exam-head { padding-top: 64px; }
+    h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(30px, 4.6vw, 42px); line-height: 1.1;
+      color: var(--black); margin-bottom: 8px; text-wrap: balance;
+    }
+    .sub { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--mid); margin-bottom: 22px; }
+
+    .callout {
+      background: var(--bg-off); border: 1px solid var(--rule);
+      border-left: 2px solid var(--black); padding: 16px 20px; margin: 0 0 24px; font-size: 14px;
+    }
+    .callout p { margin: 0; }
+    .callout p + p { margin-top: 10px; }
+
+    .meta {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+      border: 1px solid var(--rule); margin-bottom: 28px;
+    }
+    .meta div { padding: 12px 16px; border-right: 1px solid var(--rule); }
+    .meta div:last-child { border-right: 0; }
+    .meta dt {
+      font-size: 10px; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--faint); margin-bottom: 3px;
+    }
+    .meta dd { font-size: 16px; font-family: var(--serif); color: var(--black); font-variant-numeric: tabular-nums; }
+
+    ol.instr { margin: 0 0 28px; padding-left: 22px; font-size: 14px; }
+    ol.instr li { margin-bottom: 8px; padding-left: 4px; }
+
+    .sheet { border: 1px solid var(--rule); padding: 20px 22px; margin: 0 0 28px; }
+    .sheet h3 {
+      font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: 16px;
+    }
+    .sheet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px 28px; }
+    .sheet-item .cap {
+      font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--faint); display: block; margin-bottom: 3px;
+    }
+    .sheet-item .formula { margin: 0; font-size: 16px; justify-content: flex-start; }
+
+    .part-head { border-top: 2px solid var(--black); padding-top: 16px; margin: 64px 0 30px; }
+    .part-head .tags {
+      display: flex; gap: 9px; flex-wrap: wrap; align-items: baseline;
+      font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--faint);
+    }
+    .part-head .tags b { color: var(--black); font-weight: 600; }
+    h2.part { font-family: var(--serif); font-size: 30px; font-weight: 400; color: var(--black); margin: 6px 0 0; }
+    .part-head p.scope { margin: 10px 0 0; font-size: 13.5px; color: var(--dim); }
+
+    .q { margin: 0 0 34px; scroll-margin-top: 72px; }
+    .q-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; }
+    .q-num { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--black); flex: none; min-width: 28px; }
+    .q-body { flex: 1; min-width: 0; }
+    .flag {
+      font-size: 9.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--bg); background: var(--black); padding: 2px 8px; margin-left: 8px;
+      white-space: nowrap; vertical-align: 2px;
+    }
+    .pts {
+      font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--faint); white-space: nowrap; border: 1px solid var(--rule); padding: 2px 7px; flex: none; align-self: flex-start;
+    }
+    .q p { margin: 0 0 11px; }
+    .q ol.sub { margin: 12px 0 0; padding-left: 24px; }
+    .q ol.sub > li { margin-bottom: 14px; }
+    .q ul { margin: 11px 0; padding-left: 22px; }
+    .q li { margin-bottom: 5px; }
+
+    .write {
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--rule-lt) 27px, var(--rule-lt) 28px);
+      height: calc(28px * var(--n, 3)); margin: 12px 0 4px;
+    }
+    .blank { display: inline-block; min-width: 110px; border-bottom: 1px solid var(--rule); height: 1.15em; vertical-align: -.2em; }
+    .circle-pick { display: flex; gap: 40px; justify-content: center; margin: 18px 0; font-family: var(--serif); font-size: 21px; }
+    .circle-pick span { border: 1px solid var(--rule); border-radius: 40px; padding: 6px 30px; }
+
+    .tw { overflow-x: auto; margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    caption {
+      caption-side: top; text-align: left; font-size: 10.5px; font-weight: 500;
+      letter-spacing: .09em; text-transform: uppercase; color: var(--faint); padding-bottom: 8px;
+    }
+    th, td { border: 1px solid var(--rule); padding: 8px 11px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { background: var(--bg-off); font-weight: 500; font-size: 12.5px; white-space: nowrap; color: var(--ink); }
+    td.fill { background: #fcfcfb; height: 34px; }
+    tfoot td { background: var(--bg-off); font-weight: 500; }
+    .data-mono td, .data-mono th { font-family: var(--mono); font-size: 12.5px; }
+
+    figure { margin: 22px 0; border: 1px solid var(--rule); padding: 18px 14px 12px; }
+    figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+    figcaption { font-size: 11px; letter-spacing: .04em; color: var(--faint); margin-top: 10px; padding: 0 4px; }
+
+    .ax { stroke: var(--mid); stroke-width: 1.1; fill: none; }
+    .grid { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .grid-min { stroke: var(--rule-lt); stroke-width: .8; fill: none; }
+    .tick { stroke: var(--mid); stroke-width: 1; fill: none; }
+    .lbl { fill: var(--dim); font-family: var(--sans); font-size: 11px; }
+    .lbl-ax { fill: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 500; }
+    .bar-f { fill: #e6e6e2; stroke: var(--ink); stroke-width: 1; }
+    .pt { fill: var(--black); stroke: #fff; stroke-width: 1.5; }
+    .pt-test { fill: var(--mid); stroke: #fff; stroke-width: 1.5; }
+    .fitline { stroke: var(--black); stroke-width: 1.8; fill: none; }
+    .zeroline { stroke: var(--mid); stroke-width: 1.2; fill: none; }
+    .dash { stroke: var(--dim); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .ring { fill: none; stroke: var(--dim); stroke-width: 1.4; stroke-dasharray: 4 4; }
+    .qpt, .mk-q { fill: var(--black); stroke: #fff; stroke-width: 1.5; }
+    .mk-go { fill: var(--black); stroke: #fff; stroke-width: 1.5; }
+    .mk-no { fill: #fff; stroke: var(--black); stroke-width: 1.8; }
+    .boxb { fill: var(--bg-off); stroke: var(--ink); stroke-width: 1.3; }
+    .whk { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+
+    .var { font-family: var(--serif); font-style: italic; }
+
+    /* vector arrow drawn in CSS: U+20D7 has no glyph in EB Garamond */
+    .vec { position: relative; display: inline-block; line-height: 1; }
+    .vec::before, .vec::after { content: ''; position: absolute; pointer-events: none; }
+    .vec::before {
+      left: .05em; right: .05em; top: .02em;
+      border-top: .05em solid currentColor;
+    }
+    .vec::after {
+      right: .04em; top: .02em; width: .2em; height: .2em;
+      border-top: .05em solid currentColor;
+      border-right: .05em solid currentColor;
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .formula {
+      font-family: var(--serif); font-size: 18px; margin: 16px 0;
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .frac { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .92em; }
+    .frac .num { border-bottom: 1px solid currentColor; padding: 0 .4em .12em; }
+    .frac .den { padding: .12em .4em 0; }
+    .radical { display: inline-flex; align-items: stretch; gap: 1px; }
+    .radical .sign { font-size: 1.5em; line-height: 1; align-self: center; }
+    .radical .rad-body { border-top: 1px solid currentColor; padding: 4px 4px 0; }
+
+    /* ── answer key ──────────────────────────────────── */
+    .keybox {
+      background: var(--bg-off); border: 1px solid var(--rule);
+      border-left: 2px solid var(--black); padding: 16px 20px; margin: 16px 0 0; font-size: 13.5px;
+    }
+    .keybox > :first-child { margin-top: 0; }
+    .keybox > :last-child { margin-bottom: 0; }
+    .keybox h4 {
+      font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--black); margin: 0 0 11px;
+    }
+    .keybox p { margin: 0 0 10px; }
+    .keybox ul { margin: 0 0 10px; padding-left: 20px; }
+    .keybox li { margin-bottom: 5px; }
+    .keybox b.ans { font-family: var(--mono); font-size: 12.5px; background: #fff; border: 1px solid var(--rule); padding: 1px 7px; white-space: nowrap; }
+    .keybox figure { background: #fff; margin: 14px 0; }
+    .keybox table { font-size: 12.5px; }
+    .keybox thead th { background: #fff; }
+    .keybox tbody td, .keybox tfoot td { background: #fff; }
+    .rubric { font-size: 12px; color: var(--mid); border-top: 1px dashed var(--rule); padding-top: 10px; margin-top: 12px; }
+    .miss { border-left: 2px solid var(--black); padding-left: 13px; margin: 12px 0; font-size: 13px; color: var(--mid); }
+    .miss b {
+      color: var(--black); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      display: block; margin-bottom: 3px; font-weight: 600;
+    }
+
+    /* ── facilitator ─────────────────────────────────── */
+    .facil { margin-top: 72px; border-top: 2px solid var(--black); padding-top: 18px; }
+    .facil h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; color: var(--black); margin: 6px 0 0; }
+    .facil h3 { font-family: var(--serif); font-weight: 400; color: var(--black); }
+
+    footer {
+      margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
+      font-size: 12px; color: var(--faint); line-height: 1.8;
+    }
+    footer a { color: var(--mid); }
+    .byline { font-family: var(--serif); font-size: 16px; margin-bottom: 8px; }
+    .byline a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .byline a:hover { border-bottom-color: var(--black); }
+
+    @media (max-width: 620px) {
+      .wrap { padding: 0 20px 72px; }
+      .bar-in { padding: 8px 20px; gap: 9px; }
+      .bar-id { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+    @media print {
+      .bar, .noprint { display: none !important; }
+      body { font-size: 11pt; }
+      .wrap { width: auto; padding: 0; }
+      .part-head { break-before: page; break-after: avoid; }
+      .q, figure, .keybox, table { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  
+    .q ol[type="i"] { padding-left: 26px; }
+    .say { font-style: italic; color: var(--ink); }
+    .keybox ul { margin: 6px 0 6px 20px; }
+  </style>
+</head>
+<body>
+<div class="bar noprint">
+  <div class="bar-in">
+    <a class="bar-home" href="index.html">&#8592; Dennis Pezan</a>
+    <div class="bar-id">MA103 &middot; TEE Review Packet &middot; Tutor Key</div>
+    <nav class="bar-links"><a href="ma103-tee-reference.html">TEE Card</a><a href="ma103-tee.html">TEE Practice</a><a href="ma103-tutoring.html">All Resources</a></nav>
+    <button class="btn" id="pbtn" type="button">Print</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="exam-head">
+    <h1>TEE Review Packet: Tutor Key</h1>
+    <p class="sub">Worked answers for the instructor's Army&ndash;Navy Week review packet</p>
+
+    <div class="callout">
+      <p><b>Use this with the packet in hand.</b> This page has answers only, numbered to match the packet. Work each problem before you check it. Every number here was re-computed and checked.</p>
+      <p><b>Incomplete.</b> This key was built from a scan of the odd-numbered pages only. A problem whose setup or data is on an even page is marked <span class="flag">needs p.&nbsp;N</span>, with the method you would use, until the full packet is scanned.</p>
+    </div>
+  </header>
+
+  <!-- ===================== BLOCK 1 ===================== -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Block 1</b> <span>&middot;</span> <span>Problems 1&ndash;5</span></div>
+      <h2 class="part">Descriptive Modeling</h2>
+    </div>
+
+    <div class="q" id="p1">
+      <div class="q-head"><span class="q-num">1&ndash;2.</span><div class="q-body"><b>Question types; shape, center, spread.</b> <span class="flag">needs p.&nbsp;2</span></div></div>
+      <div class="keybox">
+        <p><b>Method.</b> Descriptive asks what happened, predictive asks what will happen, and prescriptive asks what we should do. A caption gives the shape, the center with units, the spread with units, and any outliers. If the data are skewed or have outliers, use the median and IQR; if they are symmetric, use the mean and <span class="var">s</span>.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p3">
+      <div class="q-head"><span class="q-num">3.</span><div class="q-body"><b>Combine z-scores.</b></div></div>
+      <div class="keybox">
+        <p>(a) Lineman: <span class="var">z</span> = (28 &minus; 24)/3 = <b class="ans">1.33</b>. &nbsp; Running back: <span class="var">z</span> = (4.45 &minus; 4.60)/0.10 = <b class="ans">&minus;1.50</b>.</p>
+        <p>(b) <b>The running back.</b> |&minus;1.50| &gt; 1.33. For the 40, lower is better, so a negative <span class="var">z</span> is the good direction. <span class="say">"The running back's 40 was 1.5 standard deviations faster than the average running back; the lineman's bench was 1.33 standard deviations above the average lineman."</span></p>
+        <p>(c) <span class="var">z</span> = (3.10 &minus; 5.20)/0.15 = <b class="ans">&minus;14</b>. This is an <b>error</b>, not merely unusual. A result 14 standard deviations from the mean is physically impossible: a 3.10 s 40 would beat every recorded time by a wide margin. Flag it and check the source, such as a timing or entry mistake. Do not just delete it.</p>
+        <div class="miss"><b>Trap</b>"More exceptional" compares |<span class="var">z</span>|, not the sign. For timed events, also say which direction is better.</div>
+      </div>
+    </div>
+
+    <div class="q" id="p4">
+      <div class="q-head"><span class="q-num">4.</span><div class="q-body"><b>Variable types, data dictionary, cleaning.</b> <span class="flag">needs p.&nbsp;4</span></div></div>
+      <div class="keybox">
+        <p><b>Method.</b> Variables are quantitative (continuous or discrete) or categorical (nominal or ordinal). A data dictionary gives the name, the meaning, the units or levels, and the type. Cleaning means finding impossible values, missing entries and inconsistent units or labels, then deciding to fix, flag or exclude each one, with a stated reason.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p5">
+      <div class="q-head"><span class="q-num">5.</span><div class="q-body"><b>Correlation.</b> (a)&ndash;(b) <span class="flag">needs p.&nbsp;4</span></div></div>
+      <div class="keybox">
+        <p>(c) <b class="ans">A: &minus;0.55</b> (loose, downhill) &middot; <b class="ans">B: 0.92</b> (tight, uphill) &middot; <b class="ans">C: 0.02</b> (arch) &middot; <b class="ans">D: &minus;0.95</b> (tight, downhill).</p>
+        <p>(d) <b>No.</b> Plot C shows a strong <b>curved</b> (quadratic) relationship. <span class="var">r</span> measures only <b>linear</b> association, so <span class="var">r</span> &asymp; 0 means "no straight-line relationship," not "no relationship." Always look at the plot.</p>
+        <div class="miss"><b>Trap</b>Match on strength first (tight vs loose), then on direction. Between &minus;0.55 and &minus;0.95, the tighter cloud gets the larger magnitude.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOCK 2 ===================== -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Block 2</b> <span>&middot;</span> <span>Problems 6&ndash;11</span></div>
+      <h2 class="part">Predictive Modeling</h2>
+    </div>
+
+    <div class="q" id="p6">
+      <div class="q-head"><span class="q-num">6.</span><div class="q-body"><b>40 time from body weight</b>, <span class="var">&ycirc;</span> = 3.20 + 0.0065<span class="var">x</span>, <span class="var">R</span>&sup2; = 0.74. Parts after (c) <span class="flag">needs p.&nbsp;6</span></div></div>
+      <div class="keybox">
+        <p>(a) <span class="say">"For each additional pound of body weight, the predicted 40-yard dash time increases by 0.0065 seconds."</span> Per 10 lb, that is 0.065 s slower. Saying "increases" alone is not enough: name the variables and units.</p>
+        <p>(b) <b>No.</b> The intercept is the predicted 40 time for a 0 lb player. 0 lb is far outside the training range of 180&ndash;320 lb (extrapolation), and it is physically meaningless.</p>
+        <p>(c) <span class="say">"74% of the variation in 40-yard dash times among these players is explained by the linear model using body weight."</span></p>
+      </div>
+    </div>
+
+    <div class="q" id="p7">
+      <div class="q-head"><span class="q-num">7.</span><div class="q-body"><b>Punt distance; train vs test MAE.</b> <span class="flag">needs p.&nbsp;6</span></div></div>
+      <div class="keybox">
+        <p>(c) <b>Template:</b> <span class="say">"On punts the model did not see during fitting, the quadratic model's predicted distance is off by about [test MAE] yards on average."</span> Use the <b>test</b> MAE, and use yards.</p>
+        <p>(d) Compare the quadratic model's test MAE with the 6.5 yd baseline (predicting the training mean for every punt). If the quadratic is clearly lower, it is worth using because it beats having no model. If it is close to 6.5 or above it, the model adds little.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p8">
+      <div class="q-head"><span class="q-num">8.</span><div class="q-body"><b>Three residual plots.</b></div></div>
+      <div class="keybox">
+        <div class="tw"><table>
+          <thead><tr><th></th><th>Pattern</th><th>Assumption violated</th></tr></thead>
+          <tbody>
+            <tr><td>Model 1</td><td>U-shaped curve</td><td><b>Linearity</b>: the relationship is curved</td></tr>
+            <tr><td>Model 2</td><td>Random band around 0, even spread</td><td><b>None</b>: a line is appropriate</td></tr>
+            <tr><td>Model 3</td><td>Fan: spread grows as <span class="var">&ycirc;</span> grows</td><td><b>Equal (constant) spread</b> of residuals</td></tr>
+          </tbody>
+        </table></div>
+        <p>(b) Fit a <b>nonlinear</b> model. The U shape suggests a <b>quadratic</b> (polynomial). Compare test MAE with the linear model.</p>
+        <p>(c) Residual = actual &minus; predicted. A <b>negative</b> residual means <b>over</b>-predicting. Model 1 over-predicts in the middle, for <span class="var">&ycirc;</span> from about <b>22 to 42</b>. It under-predicts at both ends, below about 20 and above about 44.</p>
+        <div class="miss"><b>Trap</b>Students often flip the sign. A residual below the line means the actual value was below the prediction, so the model guessed too high.</div>
+      </div>
+    </div>
+
+    <div class="q" id="p9">
+      <div class="q-head"><span class="q-num">9.</span><div class="q-body"><b>Rebuild the data from a residual plot</b>, <span class="var">&ycirc;</span> = 4 + 1.5<span class="var">x</span>.</div></div>
+      <div class="keybox">
+        <div class="tw"><table>
+          <thead><tr><th>First downs <span class="var">x</span></th><th><span class="var">e</span></th><th><span class="var">&ycirc;</span> = 4 + 1.5<span class="var">x</span></th><th><span class="var">y</span> = <span class="var">&ycirc;</span> + <span class="var">e</span></th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>+5</td><td>19</td><td><b>24</b></td></tr>
+            <tr><td>14</td><td>&minus;2</td><td>25</td><td><b>23</b></td></tr>
+            <tr><td>18</td><td>&minus;6</td><td>31</td><td><b>25</b></td></tr>
+            <tr><td>22</td><td>&minus;2</td><td>37</td><td><b>35</b></td></tr>
+            <tr><td>26</td><td>+5</td><td>43</td><td><b>48</b></td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Check:</b> the residuals sum to 0 (5 &minus; 2 &minus; 6 &minus; 2 + 5 = 0), as they must for a least-squares line. Refitting a line to these five points gives exactly <span class="var">&ycirc;</span> = 4 + 1.5<span class="var">x</span>.</p>
+        <p>(b) Plot (10, 24), (14, 23), (18, 25), (22, 35), (26, 48). Draw the line through (10, 19) and (26, 43).</p>
+        <p>(c) The points are flat around 23&ndash;25 points up to 18 first downs, then climb steeply. The data <b>curve upward</b> (concave up), and the U-shaped residuals confirm it. A straight line was the wrong model. Fit a <b>quadratic</b> (or exponential) and compare test error.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p10">
+      <div class="q-head"><span class="q-num">10.</span><div class="q-body"><b>Nonlinear models: exponential, polynomial, sine.</b> <span class="flag">needs p.&nbsp;10</span></div></div>
+      <div class="keybox">
+        <p><b>Method.</b> Pick the form from the shape of the data:</p>
+        <ul>
+          <li><b>Exponential</b> <span class="var">y</span> = <span class="var">a</span><span class="var">e</span><sup><span class="var">bx</span></sup> for growth or decay at a constant percent rate.</li>
+          <li><b>Polynomial</b> for one bend (quadratic) or more.</li>
+          <li><b>Sine</b> for repeating cycles, where the period is the length of one cycle.</li>
+        </ul>
+        <p>Choose between models by <b>test</b> MAE, not training fit.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p11">
+      <div class="q-head"><span class="q-num">11.</span><div class="q-body"><b>KNN on weight and vertical jump.</b> Standardize with the training mean and SD: <span class="var">z</span><sub>wt</sub> = (<span class="var">w</span> &minus; 230)/40, &nbsp;<span class="var">z</span><sub>vert</sub> = (<span class="var">v</span> &minus; 30)/4.</div></div>
+      <div class="keybox">
+        <div class="tw"><table>
+          <thead><tr><th>Player</th><th><span class="var">z</span><sub>wt</sub></th><th><span class="var">z</span><sub>vert</sub></th><th>Distance to recruit</th><th>40 (s)</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td>0.25</td><td>0.75</td><td><b>0.354</b> (1st)</td><td>4.85</td></tr>
+            <tr><td>P2</td><td>1.50</td><td>&minus;0.50</td><td>1.414</td><td>5.30</td></tr>
+            <tr><td>P3</td><td>0.75</td><td>0.00</td><td><b>0.559</b> (2nd)</td><td>5.00</td></tr>
+            <tr><td>P4</td><td>&minus;1.00</td><td>1.25</td><td>1.677</td><td>4.55</td></tr>
+            <tr><td>P5</td><td>0.50</td><td>1.50</td><td><b>1.000</b> (3rd)</td><td>4.80</td></tr>
+            <tr><td>P6</td><td>&minus;0.50</td><td>&minus;1.00</td><td>1.803</td><td>4.90</td></tr>
+            <tr><td>Recruit</td><td>0.50</td><td>0.50</td><td>&mdash;</td><td>?</td></tr>
+          </tbody>
+        </table></div>
+        <p>Example, P1: &radic;[(0.25 &minus; 0.50)&sup2; + (0.75 &minus; 0.50)&sup2;] = &radic;0.125 = 0.354.</p>
+        <p>(b) <span class="var">k</span> = 3: the nearest are P1, P3 and P5. Average their times: (4.85 + 5.00 + 4.80)/3 = <b class="ans">4.88 s</b>. <span class="var">k</span> = 1: the nearest is P1, so <b class="ans">4.85 s</b>.</p>
+        <p>(c) The three nearest are P1 (yes), P3 (no) and P5 (yes). The majority vote 2&ndash;1 predicts <b class="ans">makes the travel roster</b>.</p>
+        <div class="miss"><b>Trap</b>Predicting a <strong>number</strong> (40 time): <strong>average</strong> the neighbors. Predicting a <strong>category</strong> (roster): <strong>majority vote</strong>. Computing distances on raw pounds and inches lets weight dominate, because a 10 lb gap swamps a 4 in gap.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LINEAR ALGEBRA ===================== -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Mini Block</b> <span>&middot;</span> <span>Problems 12&ndash;15</span></div>
+      <h2 class="part">Linear Algebra</h2>
+    </div>
+
+    <div class="q" id="p12">
+      <div class="q-head"><span class="q-num">12.</span><div class="q-body"><b>Reps.</b> (a)&ndash;(d) <span class="flag">needs p.&nbsp;12</span></div></div>
+      <div class="keybox">
+        <p>(e) Augmented matrix [[1, 2 | 7], [3, &minus;1 | 7]]. <span class="var">R</span><sub>2</sub> &larr; <span class="var">R</span><sub>2</sub> &minus; 3<span class="var">R</span><sub>1</sub> gives the REF <b>[[1, 2 | 7], [0, &minus;7 | &minus;14]]</b>. Back-substitute: <span class="var">x</span><sub>2</sub> = 2, then <span class="var">x</span><sub>1</sub> = 7 &minus; 4 = 3. This is a <b class="ans">unique solution (3, 2)</b>. Check: 3(3) &minus; 2 = 7 &#10003;.</p>
+        <p>(f) [[1, 2 | 7], [2, 4 | 14]]. <span class="var">R</span><sub>2</sub> &larr; <span class="var">R</span><sub>2</sub> &minus; 2<span class="var">R</span><sub>1</sub> gives [[1, 2 | 7], [0, 0 | 0]]. The row 0 = 0 means the second equation is a multiple of the first. There are <b class="ans">infinitely many solutions</b> (every point on <span class="var">x</span><sub>1</sub> + 2<span class="var">x</span><sub>2</sub> = 7). det = (1)(4) &minus; (2)(2) = 0, so the coefficient matrix has <b>no inverse</b>.</p>
+        <div class="miss"><b>Know all three</b>A pivot in every column gives a unique solution. A row 0 = 0 gives infinitely many. A row 0 = nonzero (for example 0 = 5) gives <strong>no solution</strong>. det = 0 always means "not unique," never which of the last two it is.</div>
+      </div>
+    </div>
+
+    <div class="q" id="p13">
+      <div class="q-head"><span class="q-num">13.</span><div class="q-body"><b>Which opponent plays most like Navy?</b> <span class="var vec">n</span> = (70, 10, 20). Later parts <span class="flag">needs p.&nbsp;14</span></div></div>
+      <div class="keybox">
+        <p>|<span class="var vec">n</span>| = &radic;5400 = 73.48</p>
+        <div class="tw"><table>
+          <thead><tr><th></th><th>Dot with <span class="var vec">n</span></th><th>Magnitude</th><th>cos &theta;</th></tr></thead>
+          <tbody>
+            <tr><td><span class="var vec">A</span> = (40, 55, 5)</td><td>3450</td><td>&radic;4650 = 68.19</td><td>0.689</td></tr>
+            <tr><td><span class="var vec">B</span> = (55, 15, 30)</td><td>4600</td><td>&radic;4150 = 64.42</td><td><b>0.972</b></td></tr>
+            <tr><td><span class="var vec">C</span> = (78, 20, 2)</td><td>5700</td><td>&radic;6488 = 80.55</td><td>0.963</td></tr>
+          </tbody>
+        </table></div>
+        <p>(a) <b class="ans">Opponent B</b> (0.972) is most similar to Navy, narrowly ahead of C (0.963). Watch film of Opponent B.</p>
+        <div class="miss"><b>Trap</b>C <em>looks</em> closest because its run percentage is close to Navy's 70. Cosine compares the whole mix, and C almost never runs the option (2 vs 20). This is a close call, so carry 3 or 4 decimal places before ranking.</div>
+      </div>
+    </div>
+
+    <div class="q" id="p14">
+      <div class="q-head"><span class="q-num">14&ndash;15.</span><div class="q-body"><b>Matrix dimensions; scoring-drive system.</b> <span class="flag">needs p.&nbsp;14</span></div></div>
+      <div class="keybox">
+        <p><b>Method.</b> (<span class="var">m</span>&times;<span class="var">n</span>)(<span class="var">n</span>&times;<span class="var">p</span>) gives <span class="var">m</span>&times;<span class="var">p</span>, and the inner sizes must match. For 15: write <span class="var">A</span><span class="var vec">x</span> = <span class="var vec">b</span>, find det <span class="var">A</span>, then <span class="var vec">x</span> = <span class="var">A</span><sup>&minus;1</sup><span class="var vec">b</span>.</p>
+        <p>(c) "Without starting over" means reuse the <b>same</b> <span class="var">A</span><sup>&minus;1</sup> and multiply it by the new <span class="var vec">b</span> (17 points, 3 drives). The inverse depends only on the coefficients, not on the right side.</p>
+        <p>(d) Look for the assumption that fixes each drive's points, such as every touchdown being worth exactly 7. A missed PAT or a two-point conversion breaks it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOCK 3 ===================== -->
+  <section>
+    <div class="part-head">
+      <div class="tags"><b>Block 3</b> <span>&middot;</span> <span>Problems 16&ndash;25</span></div>
+      <h2 class="part">Prescriptive Modeling</h2>
+    </div>
+
+    <div class="q" id="p16">
+      <div class="q-head"><span class="q-num">16.</span><div class="q-body"><b>"Beat Navy" shirts and hoodies.</b></div></div>
+      <div class="keybox">
+        <p>(a) <span class="var">x</span><sub>1</sub> = number of shirts to make this week (shirts); <span class="var">x</span><sub>2</sub> = number of hoodies to make this week (hoodies).</p>
+        <p>(b) <b>max</b> <span class="var">Z</span> = 9<span class="var">x</span><sub>1</sub> + 12<span class="var">x</span><sub>2</sub> &nbsp;($ profit)<br>
+          <b>subject to</b><br>
+          &nbsp;&nbsp;2<span class="var">x</span><sub>1</sub> + 5<span class="var">x</span><sub>2</sub> &le; 600 &nbsp;&nbsp;(press minutes)<br>
+          &nbsp;&nbsp;<span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> &le; 210 &nbsp;&nbsp;(items packed)<br>
+          &nbsp;&nbsp;<span class="var">x</span><sub>2</sub> &le; 100 &nbsp;&nbsp;(hoodie blanks)<br>
+          &nbsp;&nbsp;<span class="var">x</span><sub>1</sub>, <span class="var">x</span><sub>2</sub> &ge; 0</p>
+        <p>(c) Each line's intercepts: press (300, 0) and (0, 120); packing (210, 0) and (0, 210); blanks is the horizontal line <span class="var">x</span><sub>2</sub> = 100. All three are &le;, so shade toward the origin.</p>
+        <p>(d) Corner points and profit:</p>
+        <div class="tw"><table>
+          <thead><tr><th>Corner</th><th>How found</th><th><span class="var">Z</span> ($)</th></tr></thead>
+          <tbody>
+            <tr><td>(0, 0)</td><td>origin</td><td>0</td></tr>
+            <tr><td>(210, 0)</td><td>packing &cap; <span class="var">x</span><sub>2</sub> = 0</td><td>1,890</td></tr>
+            <tr><td><b>(150, 60)</b></td><td>packing &cap; press: substitute <span class="var">x</span><sub>1</sub> = 210 &minus; <span class="var">x</span><sub>2</sub> to get 420 + 3<span class="var">x</span><sub>2</sub> = 600</td><td><b>2,070</b></td></tr>
+            <tr><td>(50, 100)</td><td>press &cap; blanks: 2<span class="var">x</span><sub>1</sub> + 500 = 600</td><td>1,650</td></tr>
+            <tr><td>(0, 100)</td><td>blanks &cap; <span class="var">x</span><sub>1</sub> = 0</td><td>1,200</td></tr>
+          </tbody>
+        </table></div>
+        <p><span class="say">"Make 150 shirts and 60 hoodies for a maximum profit of $2,070."</span></p>
+        <p>(e) Press: 2(100) + 5(90) = 650 &gt; 600. The plan is <b class="ans">not feasible</b>: it needs 50 more press minutes than the shop has. Packing (190 &le; 210) and blanks (90 &le; 100) are fine. Name the constraint that fails.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p17">
+      <div class="q-head"><span class="q-num">17.</span><div class="q-body"><b>What-if at (150, 60).</b> Later parts <span class="flag">needs p.&nbsp;18</span></div></div>
+      <div class="keybox">
+        <p>(a) <b>Binding:</b> press (600 of 600 min) and packing (210 of 210 items). <b>Not binding:</b> hoodie blanks (60 of 100, so 40 blanks left over).</p>
+        <p>(b) <span class="say">"If packing capacity increases from 210 to 211 items, maximum profit increases by $7."</span> This holds only while packing stays binding. The press's shadow price works out to $1 per minute, and blanks are $0 because they are not binding.</p>
+        <p>(c) 2,070 + 20 &times; 7 = <b class="ans">$2,210</b>. Check by re-solving: <span class="var">x</span><sub>1</sub> + <span class="var">x</span><sub>2</sub> = 230 with 2<span class="var">x</span><sub>1</sub> + 5<span class="var">x</span><sub>2</sub> = 600 gives (183.3, 46.7), and 9(183.3) + 12(46.7) = 2,210 &#10003;.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p18">
+      <div class="q-head"><span class="q-num">18.</span><div class="q-body"><b>Robust LP.</b> <span class="flag">needs p.&nbsp;18</span></div></div>
+      <div class="keybox">
+        <p><b>Method.</b> Replace each uncertain value with its worst case: the smallest capacity on a &le; constraint, the largest time per item on the left side, and the largest requirement on a &ge; constraint. Re-solve with corner points as in 16(d).</p>
+        <p>(c) <b>Cost of protection</b> = $2,070 &minus; robust <span class="var">Z</span>. If the boosters keep (150, 60) and the worst case happens, at least one binding constraint (press or packing) is violated. The plan is <b>infeasible</b>: they cannot press or pack everything they planned.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p19">
+      <div class="q-head"><span class="q-num">19.</span><div class="q-body"><b>Data-driven coefficients.</b></div></div>
+      <div class="keybox">
+        <p>(a) Sum = 47.0, so the mean = 47.0/8 = <b class="ans">5.875 min</b>. Sorted: 4.7, 4.8, 4.9, 5.0, 5.1, 5.2, 5.3, 12.0. The median = (5.0 + 5.1)/2 = <b class="ans">5.05 min</b>. Use the <b>median</b>, about 5 min. The 12.0 is a press jam, an outlier that pulls the mean up by almost a minute. The median is resistant to it, and it is where the "5 minutes" came from.</p>
+        <p>(b) <span class="var">&ycirc;</span> = 10 + 10(20) = <b class="ans">210 items</b>, which is where the "210" came from. Test MAE is 6 items, so actual capacity is typically within about 6 of that. A cautious (robust) planner might use about 204.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p20">
+      <div class="q-head"><span class="q-num">20.</span><div class="q-body"><b>Minimization LP: water and sports drink.</b> (a), (b), (e) <span class="flag">needs p.&nbsp;20</span></div></div>
+      <div class="keybox">
+        <p><b>From the corner table alone:</b> (60, 0) costs $1,800 and (70, 0) costs $2,100, so <span class="var">x</span><sub>1</sub> costs $30 a case. Then (10, 40) at $700 gives 300 + 40<span class="var">c</span><sub>2</sub> = 700, so <span class="var">x</span><sub>2</sub> costs $10 a case. <b>So <span class="var">x</span><sub>1</sub> is sports drink ($30) and <span class="var">x</span><sub>2</sub> is water ($10).</b></p>
+        <p>(b) Solve the two constraint equations that meet between (10, 40) and (60, 0); those constraints are on p.&nbsp;20. Cost = 30<span class="var">x</span><sub>1</sub> + 10<span class="var">x</span><sub>2</sub>.</p>
+        <p>(c) <span class="say">"Order 10 cases of sports drink and 40 cases of water, for a minimum cost of $700."</span> Confirm that the missing corner costs more than $700.</p>
+        <p>(e) <b>Method.</b> Keep the water cost at $10 and let the sports-drink cost be <span class="var">c</span>. Then (10, 40) costs 10<span class="var">c</span> + 400. Require that this is &le; the cost of each <b>neighboring</b> corner, (10, 120) and the missing corner. Solve each inequality for <span class="var">c</span>.</p>
+        <p>(f) (i) <b class="ans">Proportionality</b>: the cost per case changes with quantity. (ii) <b class="ans">Divisibility</b>: only whole cases. (iii) <b class="ans">Additivity</b>: the two products interact. (iv) <b class="ans">Certainty</b>: the price is not known in advance.</p>
+        <div class="miss"><b>Trap</b>(i) is a volume discount, which breaks the constant <strong>per-unit</strong> rate (proportionality). It is not additivity. Additivity breaks only when one variable changes the effect of another, as in (iii).</div>
+      </div>
+    </div>
+
+    <div class="q" id="p21">
+      <div class="q-head"><span class="q-num">21.</span><div class="q-body"><b>Transportation: buses and empty miles.</b> (a)&ndash;(d) <span class="flag">needs p.&nbsp;22</span></div></div>
+      <div class="keybox">
+        <p>(e) Total empty miles <b>decrease by 3</b>, to the old optimum minus 3. With one more bus, Yard 2 replaces one bus that was coming from a farther yard, which saves 3 miles. This makes sense only because Yard 2's capacity is <b>binding</b>: every Yard 2 bus is already in use, so an extra one is worth something. A non-binding yard would have a shadow price of 0.</p>
+        <p class="miss"><b>Check</b>Some solvers report a minimization shadow price as &minus;3. Either way, the miles go down. Confirm the sign convention with the setup on p.&nbsp;22.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p22">
+      <div class="q-head"><span class="q-num">22.</span><div class="q-body"><b>Sideline gear: minimum cost flow.</b> Later parts <span class="flag">needs p.&nbsp;24</span></div></div>
+      <div class="keybox">
+        <p>(a) Let <span class="var">x</span><sub><span class="var">ij</span></sub> = boxes shipped from <span class="var">i</span> to <span class="var">j</span>.</p>
+        <p><b>min</b> <span class="var">Z</span> = 6<span class="var">x</span><sub>WH</sub> + 2<span class="var">x</span><sub>WS</sub> + 3<span class="var">x</span><sub>DS</sub> + 8<span class="var">x</span><sub>DM</sub> + 2<span class="var">x</span><sub>SH</sub> + 3<span class="var">x</span><sub>SM</sub> + 1<span class="var">x</span><sub>HM</sub> &nbsp;($)<br>
+          <b>subject to</b> (flow out &minus; flow in = net supply)<br>
+          &nbsp;&nbsp;W: <span class="var">x</span><sub>WH</sub> + <span class="var">x</span><sub>WS</sub> = 60<br>
+          &nbsp;&nbsp;D: <span class="var">x</span><sub>DS</sub> + <span class="var">x</span><sub>DM</sub> = 40<br>
+          &nbsp;&nbsp;S: <span class="var">x</span><sub>SH</sub> + <span class="var">x</span><sub>SM</sub> &minus; <span class="var">x</span><sub>WS</sub> &minus; <span class="var">x</span><sub>DS</sub> = 0<br>
+          &nbsp;&nbsp;H: <span class="var">x</span><sub>HM</sub> &minus; <span class="var">x</span><sub>WH</sub> &minus; <span class="var">x</span><sub>SH</sub> = &minus;30<br>
+          &nbsp;&nbsp;M: &minus;<span class="var">x</span><sub>SM</sub> &minus; <span class="var">x</span><sub>HM</sub> &minus; <span class="var">x</span><sub>DM</sub> = &minus;70<br>
+          &nbsp;&nbsp;Capacities: <span class="var">x</span><sub>WH</sub> &le; 20, <span class="var">x</span><sub>WS</sub> &le; 50, <span class="var">x</span><sub>DS</sub> &le; 40, <span class="var">x</span><sub>DM</sub> &le; 30, <span class="var">x</span><sub>SH</sub> &le; 30, <span class="var">x</span><sub>SM</sub> &le; 60, <span class="var">x</span><sub>HM</sub> &le; 15<br>
+          &nbsp;&nbsp;All <span class="var">x</span><sub><span class="var">ij</span></sub> &ge; 0</p>
+        <p>Supply 100 = demand 100, so every node constraint is an equality.</p>
+        <p><b>Solver answer, for checking later parts.</b> W&rarr;S 50, W&rarr;H 10, D&rarr;S 40, S&rarr;H 30, S&rarr;M 60, H&rarr;M 10, D&rarr;M 0. Minimum cost <b class="ans">$530</b>, which is the unique optimum. The full arcs are W&rarr;S, D&rarr;S, S&rarr;H and S&rarr;M. The expensive direct road D&rarr;M ($8) goes unused.</p>
+        <div class="miss"><b>Trap</b>The staging lot S has <span class="var">b</span> = 0, but it still needs a constraint. Signs: supply nodes are +, demand nodes are &minus;.</div>
+      </div>
+    </div>
+
+    <div class="q" id="p23">
+      <div class="q-head"><span class="q-num">23.</span><div class="q-body"><b>Stadium exit: maximum flow.</b> (a) and capacities <span class="flag">needs p.&nbsp;24</span></div></div>
+      <div class="keybox">
+        <p>(b) <b class="ans">12 cars per hour</b> can leave, which is <span class="var">F</span>. Check: flow out of S is 6 + 6 = 12, and flow into T is 5 + 7 = 12. Each middle node balances: A has 6 in and 2 + 4 out; B has 6 + 2 in and 3 + 5 out; C has 4 + 3 in and 7 out. The <b>bottleneck</b> is the set of roads running at <b>full capacity</b> (flow = capacity) that together cut S off from T. Compare each flow with its capacity on p.&nbsp;24.</p>
+        <p>(c) <b>Method.</b> Pick a road that is <b>at capacity and in the bottleneck cut</b>. Adding 2 to any other road changes nothing. The flow rises by <b>at most</b> 2, and possibly less, if another road downstream or a second cut becomes the new limit. Re-check with the new capacity.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p24">
+      <div class="q-head"><span class="q-num">24.</span><div class="q-body"><b>Shortest path.</b> <span class="flag">needs p.&nbsp;26</span></div></div>
+      <div class="keybox">
+        <p><b>Method.</b> Each arc gets a 0&ndash;1 variable. The start has net supply +1, the finish &minus;1 and every other node 0, with flow out &minus; flow in. Minimize total distance or time. Read off the arcs with <span class="var">x</span> = 1 and give the path and its length in context.</p>
+      </div>
+    </div>
+
+    <div class="q" id="p25">
+      <div class="q-head"><span class="q-num">25.</span><div class="q-body"><b>Which network model?</b> (a) <span class="flag">needs p.&nbsp;26</span></div></div>
+      <div class="keybox">
+        <p>(b) <b class="ans">Maximum flow</b>: "how many per hour," with capacities only and no costs.</p>
+        <p>(c) <b class="ans">Transportation</b>: supplies (hotel rooms) go directly to demands (companies), with a cost per unit on each pair and no middle nodes.</p>
+        <p>(d) <b class="ans">Minimum cost flow</b>: there are intermediate nodes (distribution centers), and each route has a cost <b>and</b> a capacity.</p>
+        <div class="miss"><b>Decision rule</b>The question asks for "most" with capacities only: max flow. It asks for "shortest, fastest or cheapest route" for one trip: shortest path. Sources go straight to sinks with costs: transportation. Middle nodes or arc capacities with costs: min cost flow.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Tutor key prepared by the MA103 CEP CIC. Unofficial; check anything that matters against your instructor's key.</p>
+  </footer>
+</div>
+
+<script>
+document.getElementById('pbtn').addEventListener('click', function(){ window.print(); });
+</script>
+</body>
+</html>
